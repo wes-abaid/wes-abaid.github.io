@@ -19,17 +19,17 @@ export interface CardLayout {
 
 // Array order controls reading and keyboard order. Use explicit grid lines only when they preserve that order.
 export const bentoLayout = [
-  { id: 'overview', tablet: { columns: 6 }, desktop: { columns: 8, minHeight: '22rem' } },
-  { id: 'about', tablet: { columns: 6 }, desktop: { columns: 4 } },
+  { id: 'overview', tablet: { columns: 7 }, desktop: { columns: 5 } },
+  { id: 'about', tablet: { columns: 5 }, desktop: { columns: 3 } },
+  { id: 'projects', tablet: { columns: 7, rows: 2 }, desktop: { columns: 4, rows: 2 } },
+  { id: 'stack', tablet: { columns: 5 }, desktop: { columns: 4 } },
+  { id: 'experience', tablet: { columns: 5 }, desktop: { columns: 4 } },
   { id: 'game', tablet: { columns: 4 }, desktop: { columns: 4 } },
   { id: 'backend', tablet: { columns: 4 }, desktop: { columns: 4 } },
   { id: 'ai', tablet: { columns: 4 }, desktop: { columns: 4 } },
-  { id: 'projects', tablet: { columns: 7 }, desktop: { columns: 8 } },
-  { id: 'stack', tablet: { columns: 5 }, desktop: { columns: 4 } },
-  { id: 'experience', tablet: { columns: 5 }, desktop: { columns: 5 } },
-  { id: 'playground', tablet: { columns: 7 }, desktop: { columns: 7 } },
-  { id: 'resume', tablet: { columns: 5 }, desktop: { columns: 5 } },
-  { id: 'contact', tablet: { columns: 7 }, desktop: { columns: 7 } },
+  { id: 'playground', tablet: { columns: 12 }, desktop: { columns: 6 } },
+  { id: 'resume', tablet: { columns: 6 }, desktop: { columns: 3 } },
+  { id: 'contact', tablet: { columns: 6 }, desktop: { columns: 3 } },
 ] satisfies CardLayout[];
 
 export const visibleCards: CardLayout[] = (bentoLayout as CardLayout[]).filter((card) => card.visible !== false);

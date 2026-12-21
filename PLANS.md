@@ -6,6 +6,8 @@
 - [x] Build a responsive Bento Grid with configurable cards, dark and light themes, and reusable navigation and footer.
 - [x] Add clearly labeled placeholder portfolio content and a working, on-demand tile-painting demo.
 - [x] Add canonical and Open Graph metadata, local artwork, and the manual GitHub Pages workflow.
+- [x] Compact the homepage into a denser Bento Grid. All 11 cards fit in the first view at the tested laptop and desktop sizes (1280 × 768, 1366 × 768, and 1440 × 900).
+- [x] Add a circular profile image and LinkedIn, GitHub, and Resume shortcuts to Overview.
 
 ## Verification
 

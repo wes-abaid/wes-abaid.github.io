@@ -11,8 +11,10 @@ const { domain } = Astro.props;
 const { title, description, topics } = domains[domain];
 ---
 
-<div class:list={['icon-tile', `domain-${domain}`]}><DomainIcon domain={domain} /></div>
-<h2 id={`${domain}-title`}>{title}</h2>
+<div class="card-heading">
+  <span class:list={['icon-tile', `domain-${domain}`]}><DomainIcon domain={domain} size={18} /></span>
+  <h2 id={`${domain}-title`}>{title}</h2>
+</div>
 <p>{description}</p>
 <ul class="tag-list">
   {topics.map((topic) => <li>{topic}</li>)}

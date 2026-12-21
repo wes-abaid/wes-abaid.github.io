@@ -1,19 +1,50 @@
 ---
-import { ArrowDownRight } from '@lucide/astro';
+import { FileText } from '@lucide/astro';
+import { siGithub } from 'simple-icons';
+import { visibleCards } from '../../config/layout';
 import { site } from '../../config/site';
 import { profile } from '../../data/portfolio';
+import BrandIcon from '../BrandIcon.astro';
 
-interface Props {
-  showWorkLink: boolean;
-}
+// LinkedIn icon from Simple Icons (CC0): https://iconhoard.com/icons/simple-icons/linkedin
+const linkedInPath = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z';
 
-const { showWorkLink } = Astro.props;
+const resumeSection = visibleCards.some(({ id }) => id === 'resume') ? '#resume' : null;
+const links = [
+  { label: 'LinkedIn', url: profile.linkedin, iconPath: linkedInPath },
+  { label: 'GitHub', url: profile.socials.find(({ icon }) => icon === 'github')?.url, iconPath: siGithub.path },
+  {
+    label: 'Resume',
+    url: profile.resume?.url ?? resumeSection,
+    download: profile.resume ? (profile.resume.filename ?? true) : undefined,
+  },
+];
 ---
 
-<div class="intro-copy">
-  <p class="eyebrow flex items-center gap-2"><span class="accent-dot" aria-hidden="true"></span>{site.label}</p>
-  <h1 id="overview-title">{site.name}<span aria-hidden="true">.</span></h1>
-  <p class="intro-description">{profile.introduction}</p>
-  {showWorkLink && <a class="button button-primary" href="#projects">Explore my work <ArrowDownRight size={17} aria-hidden="true" /></a>}
-</div>
-{profile.artwork && <img class="intro-art" src={profile.artwork} width="768" height="768" alt="" decoding="async" fetchpriority="high" />}
+{profile.avatar ? (
+  <img class="overview-avatar" src={profile.avatar} width="80" height="80" alt="" decoding="async" />
+) : (
+  <span class="overview-avatar" aria-hidden="true">{site.initials}</span>
+)}
+<h1 id="overview-title">{site.name}</h1>
+<p class="overview-description">{profile.introduction}</p>
+<ul class="overview-links flex flex-wrap justify-center gap-1.5" aria-label="Profile links">
+  {links.map(({ label, url, iconPath, download }) => {
+    const Control = url ? 'a' : 'button';
+    return (
+      <li>
+        <Control
+          class="button button-secondary"
+          href={url || undefined}
+          download={download}
+          type={url ? undefined : 'button'}
+          disabled={url ? undefined : true}
+          title={url ? undefined : `${label} link pending`}
+        >
+          {iconPath ? <BrandIcon path={iconPath} size={15} /> : <FileText size={15} aria-hidden="true" />}
+          {label}
+        </Control>
+      </li>
+    );
+  })}
+</ul>

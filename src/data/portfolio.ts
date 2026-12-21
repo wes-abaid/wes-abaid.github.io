@@ -4,9 +4,10 @@ export const profile = {
   introduction: 'A developer portfolio spanning games, backend systems, and applied AI.',
   about: 'I am building this space to share playable experiments, technical write-ups, and notes on how each project was made.',
   bio: null as string | null,
-  artwork: '/portfolio-art.webp',
+  avatar: '/portfolio-art.webp',
   email: null as string | null,
   resume: null as { url: string; filename?: string } | null,
+  linkedin: 'https://www.linkedin.com/in/waseeq-butt/' as string | null,
   socials: [
     { label: 'GitHub', url: 'https://github.com/wes-abaid', icon: 'github' },
   ] as { label: string; url: string; icon?: 'github' }[],

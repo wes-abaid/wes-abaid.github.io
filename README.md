@@ -34,7 +34,7 @@ npm run preview
 
 The grid uses one column below 640 px and 12 tracks at the tablet and desktop breakpoints. Reorder cards in the layout array to change reading and tab order. Set `visible: false` to hide a card. Use `columns`, `rows`, `column`, `row`, and `minHeight` per viewport to tune placement. Keep positions aligned with the configured track count and reading order.
 
-To enable the resume download, place a PDF under `public/` and set `profile.resume` to its root-relative URL and optional download filename.
+Set `profile.avatar` to change the circular image in Overview. Set `profile.linkedin` and the GitHub entry in `profile.socials` to update the Overview links. The Overview card links to the Resume section until `profile.resume` is configured. To enable the download, use a public URL or place a PDF under `public/` and set its root-relative URL and optional download filename.
 
 ## Deployment
 
