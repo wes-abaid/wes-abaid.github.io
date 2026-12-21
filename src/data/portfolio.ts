@@ -6,7 +6,10 @@ export const profile = {
   bio: null as string | null,
   avatar: '/portfolio-art.webp',
   email: null as string | null,
-  resume: null as { url: string; filename?: string } | null,
+  resume: {
+    url: '/documents/Resume_Senior_Game_Developer_Updated_26_10_2024.pdf',
+    filename: 'Wes-Abaid-Resume.pdf',
+  } as { url: string; filename?: string } | null,
   linkedin: 'https://www.linkedin.com/in/waseeq-butt/' as string | null,
   socials: [
     { label: 'GitHub', url: 'https://github.com/wes-abaid', icon: 'github' },

@@ -9,7 +9,7 @@ import BrandIcon from '../BrandIcon.astro';
 <ul class="contact-list flex flex-wrap gap-2">
   {profile.email && <li><a class="button button-secondary" href={`mailto:${profile.email}`}><Mail size={16} aria-hidden="true" /> {profile.email}</a></li>}
   {profile.socials.map(({ label, url, icon }) => (
-    <li><a class="button button-secondary" href={url}>
+    <li><a class="button button-secondary" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`}>
       {icon === 'github' ? <BrandIcon path={siGithub.path} size={16} /> : <Link size={16} aria-hidden="true" />}
       {label} <ArrowUpRight size={14} aria-hidden="true" />
     </a></li>

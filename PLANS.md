@@ -7,7 +7,8 @@
 - [x] Add clearly labeled placeholder portfolio content and a working, on-demand tile-painting demo.
 - [x] Add canonical and Open Graph metadata, local artwork, and the GitHub Pages workflow.
 - [x] Compact the homepage into a denser Bento Grid. All 11 cards fit in the first view at the tested laptop and desktop sizes (1280 × 768, 1366 × 768, and 1440 × 900).
-- [x] Add a circular profile image and LinkedIn, GitHub, and Resume shortcuts to Overview.
+- [x] Add a circular profile image and LinkedIn, GitHub, and Resume shortcuts to Overview. Open profile links in new tabs.
+- [x] Connect both Resume buttons to the configured PDF download.
 
 ## Verification
 
@@ -18,7 +19,7 @@
 
 ## Before the first release
 
-- [ ] Replace placeholder content with real biography, projects, professional experience, contact details, and resume.
+- [ ] Replace placeholder content with real biography, projects, professional experience, and contact details.
 - [ ] Review content and enable GitHub Pages with GitHub Actions after approval.
 - [ ] Deploy with approval and verify the published site.
 
