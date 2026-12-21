@@ -1,0 +1,16 @@
+---
+import { Layers } from '@lucide/astro';
+import { technologies } from '../../data/technologies';
+import BrandIcon from '../BrandIcon.astro';
+---
+
+<h2 id="stack-title" class="card-heading"><Layers size={20} aria-hidden="true" /> Tech stack</h2>
+<p>Technologies used to build this portfolio.</p>
+<ul class="stack-list">
+  {technologies.map(({ name, icon, color }) => (
+    <li class="flex items-center gap-3">
+      <span class="stack-icon" style={{ color }}><BrandIcon path={icon.path} size={19} /></span>
+      <span>{name}</span>
+    </li>
+  ))}
+</ul>

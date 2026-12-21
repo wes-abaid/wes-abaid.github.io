@@ -2,12 +2,40 @@
 
 A personal portfolio for showcasing my work across game development, backend development, and AI engineering.
 
-## Planned design and stack
-
-The site will use a Bento Grid layout to organize projects and make them easy to browse across screen sizes. The architecture is intended to be responsive, lightweight, and easy to customize as the portfolio grows.
-
-The planned stack is Astro, TypeScript, and Tailwind CSS, with CSS Grid powering the layout.
+The site uses a responsive Bento Grid to organize projects, technical skills, experience, and demos. Astro generates the static pages, strict TypeScript checks the code, and Tailwind CSS, CSS Grid, and Flexbox provide the styling and layout. A small React island uses Motion for the interactive tile painter. Lucide and Simple Icons provide interface and technology icons.
 
 ## Development status
 
-The portfolio is in the planning stage. The site, layout, and technology stack have yet to be implemented. The planned hosting destination is [GitHub Pages](https://wes-abaid.github.io).
+The portfolio foundation is implemented. The dark default and light theme, navigation, cards, and tile painter work locally. Projects, experience, the longer bio, the contact email, and the downloadable resume are awaiting real content. The [GitHub Pages](https://wes-abaid.github.io) deployment workflow is ready for its first authorized run.
+
+## Local development
+
+Use Node.js 24 LTS or Node.js 26 and npm.
+
+```sh
+npm ci
+npm run dev
+npm run check
+npm run build
+npm run preview
+```
+
+## Customization
+
+| Change | Location |
+| --- | --- |
+| Name, initials, site URL, navigation, and SEO | [`src/config/site.ts`](src/config/site.ts) |
+| Default theme and saved preference key | [`src/config/theme.ts`](src/config/theme.ts) |
+| Colors, typography, spacing, borders, shadows, motion, and grid breakpoints | [`src/styles/global.css`](src/styles/global.css) |
+| Card order, visibility, spans, grid positions, and minimum heights | [`src/config/layout.ts`](src/config/layout.ts) |
+| Bio, domains, projects, experience, contact, resume, and demo content | [`src/data/portfolio.ts`](src/data/portfolio.ts) |
+| Technology names and logos | [`src/data/technologies.ts`](src/data/technologies.ts) |
+| Illustration, favicon, resume PDF, and future static assets | [`public/`](public/) |
+
+The grid uses one column below 640 px and 12 tracks at the tablet and desktop breakpoints. Reorder cards in the layout array to change reading and tab order. Set `visible: false` to hide a card. Use `columns`, `rows`, `column`, `row`, and `minHeight` per viewport to tune placement. Keep positions aligned with the configured track count and reading order.
+
+To enable the resume download, place a PDF under `public/` and set `profile.resume` to its root-relative URL and optional download filename.
+
+## Deployment
+
+The repository is configured for the root of [`wes-abaid.github.io`](https://wes-abaid.github.io). With approval, select **GitHub Actions** under **Settings → Pages**, then manually run **Deploy portfolio to GitHub Pages**. The workflow installs locked dependencies, checks the code, builds `dist/`, and publishes the artifact. See the [Astro GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/) for the repository setup.

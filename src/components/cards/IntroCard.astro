@@ -1,0 +1,19 @@
+---
+import { ArrowDownRight } from '@lucide/astro';
+import { site } from '../../config/site';
+import { profile } from '../../data/portfolio';
+
+interface Props {
+  showWorkLink: boolean;
+}
+
+const { showWorkLink } = Astro.props;
+---
+
+<div class="intro-copy">
+  <p class="eyebrow flex items-center gap-2"><span class="accent-dot" aria-hidden="true"></span>{site.label}</p>
+  <h1 id="overview-title">{site.name}<span aria-hidden="true">.</span></h1>
+  <p class="intro-description">{profile.introduction}</p>
+  {showWorkLink && <a class="button button-primary" href="#projects">Explore my work <ArrowDownRight size={17} aria-hidden="true" /></a>}
+</div>
+{profile.artwork && <img class="intro-art" src={profile.artwork} width="768" height="768" alt="" decoding="async" fetchpriority="high" />}

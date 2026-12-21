@@ -1,0 +1,25 @@
+# Portfolio roadmap
+
+## Foundation
+
+- [x] Initialize Astro, strict TypeScript, Tailwind CSS, and npm.
+- [x] Build a responsive Bento Grid with configurable cards, dark and light themes, and reusable navigation and footer.
+- [x] Add clearly labeled placeholder portfolio content and a working, on-demand tile-painting demo.
+- [x] Add canonical and Open Graph metadata, local artwork, and the manual GitHub Pages workflow.
+
+## Verification
+
+- [x] Check the development server (HTTP 200), Astro diagnostics (zero errors or warnings), and production build.
+- [x] Verify the layout in Chrome at eight widths from 320 to 1440 px. Theme persistence, keyboard controls, reduced motion, demo hydration, and console checks passed.
+- [x] Measure the local production preview with Lighthouse mobile. Performance, accessibility, best practices, and SEO each scored 100.
+
+## Before the first release
+
+- [ ] Replace placeholder content with real biography, projects, professional experience, contact details, and resume.
+- [ ] Review content and enable GitHub Pages with GitHub Actions after approval.
+- [ ] Deploy with approval and verify the published site.
+
+## Future enhancements
+
+- [ ] Add playable or interactive project demos as separate, on-demand experiences.
+- [ ] Add project case studies when there is content to publish.

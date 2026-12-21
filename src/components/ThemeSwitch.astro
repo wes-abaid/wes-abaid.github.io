@@ -1,0 +1,48 @@
+---
+import { Moon, Sun } from '@lucide/astro';
+---
+
+<button
+  class="theme-switch"
+  type="button"
+  aria-label="Light theme"
+  aria-pressed="false"
+  title="Toggle light theme"
+  data-theme-switch
+  hidden
+>
+  <Sun size={18} class="sun-icon" aria-hidden="true" />
+  <Moon size={18} class="moon-icon" aria-hidden="true" />
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-switch]');
+
+  if (button) {
+    const root = document.documentElement;
+    const updateButton = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+
+    updateButton();
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      updateButton();
+
+      const { themeKey } = root.dataset;
+      if (themeKey) {
+        try {
+          localStorage.setItem(themeKey, next);
+        } catch {
+          // The theme still applies when browser storage is unavailable.
+        }
+      }
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === root.dataset.themeKey && (event.newValue === 'dark' || event.newValue === 'light')) {
+        root.dataset.theme = event.newValue;
+        updateButton();
+      }
+    });
+  }
+</script>

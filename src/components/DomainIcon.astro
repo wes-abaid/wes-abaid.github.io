@@ -1,0 +1,9 @@
+---
+import { Gamepad2, Network, Sparkles } from '@lucide/astro';
+import type { DomainId } from '../config/layout';
+
+const { domain, size = 21 } = Astro.props as { domain: DomainId; size?: number };
+const Icon = { game: Gamepad2, backend: Network, ai: Sparkles }[domain];
+---
+
+<Icon size={size} stroke-width={1.7} aria-hidden="true" />

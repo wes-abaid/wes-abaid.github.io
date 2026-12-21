@@ -1,0 +1,19 @@
+---
+import { cardStyles, type CardLayout } from '../config/layout';
+
+interface Props {
+  card: CardLayout;
+  variant?: string;
+}
+
+const { card, variant } = Astro.props;
+---
+
+<section
+  id={card.id}
+  aria-labelledby={`${card.id}-title`}
+  class:list={['bento-card', variant]}
+  style={cardStyles(card)}
+>
+  <slot />
+</section>

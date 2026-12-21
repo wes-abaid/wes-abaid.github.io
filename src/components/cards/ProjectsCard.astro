@@ -1,0 +1,26 @@
+---
+import { ArrowUpRight, FolderOpen } from '@lucide/astro';
+import { projects } from '../../data/portfolio';
+import DomainIcon from '../DomainIcon.astro';
+---
+
+<h2 id="projects-title" class="card-heading"><FolderOpen size={20} aria-hidden="true" /> Featured projects</h2>
+
+{projects.length > 0 ? (
+  <ul class="project-list">
+    {projects.map((project) => (
+      <li class="project-item">
+        <div class:list={['icon-tile', `domain-${project.domain}`]}><DomainIcon domain={project.domain} size={19} /></div>
+        <div class="project-copy">
+          <div class="project-heading">
+            <h3>{project.title}</h3>
+            {project.placeholder && <span class="placeholder">Placeholder</span>}
+          </div>
+          <p>{project.description}</p>
+          {Boolean(project.tags?.length) && <ul class="tag-list">{project.tags?.map((tag) => <li>{tag}</li>)}</ul>}
+        </div>
+        {project.url && <a href={project.url} class="icon-link" aria-label={`Open ${project.title}`}><ArrowUpRight size={18} aria-hidden="true" /></a>}
+      </li>
+    ))}
+  </ul>
+) : <p class="placeholder">Project details pending</p>}

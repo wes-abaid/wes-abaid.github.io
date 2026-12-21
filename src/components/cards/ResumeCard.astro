@@ -1,0 +1,11 @@
+---
+import { Download, FileText } from '@lucide/astro';
+import { profile } from '../../data/portfolio';
+---
+
+<h2 id="resume-title" class="card-heading"><FileText size={20} aria-hidden="true" /> Resume</h2>
+{profile.resume ? (
+  <a class="button button-secondary" href={profile.resume.url} download={profile.resume.filename ?? true}>
+    Download resume <Download size={17} aria-hidden="true" />
+  </a>
+) : <p class="placeholder">Resume download pending</p>}

@@ -1,0 +1,48 @@
+---
+import { visibleCards } from '../config/layout';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoCard from '../components/BentoCard.astro';
+import AboutCard from '../components/cards/AboutCard.astro';
+import ContactCard from '../components/cards/ContactCard.astro';
+import DomainCard from '../components/cards/DomainCard.astro';
+import ExperienceCard from '../components/cards/ExperienceCard.astro';
+import IntroCard from '../components/cards/IntroCard.astro';
+import PlaygroundCard from '../components/cards/PlaygroundCard.astro';
+import ProjectsCard from '../components/cards/ProjectsCard.astro';
+import ResumeCard from '../components/cards/ResumeCard.astro';
+import StackCard from '../components/cards/StackCard.astro';
+
+const showWorkLink = visibleCards.some((card) => card.id === 'projects');
+const showIntro = visibleCards.some((card) => card.id === 'overview');
+const domainIds = ['game', 'backend', 'ai'] as const;
+const standardCards = {
+  about: AboutCard,
+  projects: ProjectsCard,
+  stack: StackCard,
+  experience: ExperienceCard,
+  playground: PlaygroundCard,
+  resume: ResumeCard,
+  contact: ContactCard,
+};
+---
+
+<BaseLayout>
+  <main id="main" class="site-width" tabindex="-1">
+    {!showIntro && <h1 class="sr-only">Developer portfolio</h1>}
+    <div class="bento-grid">
+      {visibleCards.map((card) => {
+        const { id } = card;
+        if (id === 'overview') return (
+          <BentoCard card={card} variant="intro-card"><IntroCard showWorkLink={showWorkLink} /></BentoCard>
+        );
+        const domain = domainIds.find((domainId) => domainId === id);
+        if (domain) return (
+          <BentoCard card={card} variant="domain-card"><DomainCard domain={domain} /></BentoCard>
+        );
+        if (!(id in standardCards)) return null;
+        const Card = standardCards[id as keyof typeof standardCards];
+        return <BentoCard card={card} variant={`${id}-card`}><Card /></BentoCard>;
+      })}
+    </div>
+  </main>
+</BaseLayout>

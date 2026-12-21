@@ -1,0 +1,16 @@
+export const site = {
+  name: 'Wes Abaid',
+  initials: 'WA',
+  label: 'Developer portfolio',
+  url: 'https://wes-abaid.github.io',
+  description: 'The developer portfolio of Wes Abaid, covering game development, backend development, and AI engineering.',
+  locale: 'en',
+  ogLocale: 'en_US',
+  socialImage: '/portfolio-art.webp',
+  navigation: [
+    { label: 'Overview', target: 'overview' },
+    { label: 'Work', target: 'projects' },
+    { label: 'About', target: 'about' },
+    { label: 'Contact', target: 'contact' },
+  ],
+} as const;

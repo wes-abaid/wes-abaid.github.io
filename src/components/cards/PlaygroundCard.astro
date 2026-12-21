@@ -1,0 +1,15 @@
+---
+import { Play } from '@lucide/astro';
+import { playground } from '../../data/portfolio';
+import TilePainter from '../demos/TilePainter';
+---
+
+<h2 id="playground-title" class="card-heading"><Play size={20} aria-hidden="true" /> Interactive demo</h2>
+<div class="playground-content">
+  <div>
+    <h3>{playground.title}</h3>
+    <p>{playground.description}</p>
+    <noscript><p class="placeholder">Enable JavaScript to use the tile painter.</p></noscript>
+  </div>
+  <TilePainter initial={playground.initial} columns={playground.columns} client:visible />
+</div>

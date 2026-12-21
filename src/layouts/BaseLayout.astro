@@ -1,0 +1,46 @@
+---
+import { site } from '../config/site';
+import { theme } from '../config/theme';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+const title = `${site.name} | ${site.label}`;
+const canonical = new URL(Astro.url.pathname, site.url);
+const socialImage = new URL(site.socialImage, canonical);
+---
+
+<!doctype html>
+<html lang={site.locale} id="top" data-theme={theme.default} data-theme-key={theme.storageKey}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={site.ogLocale} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="Abstract geometric cube with green wireframe details" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const root = document.documentElement;
+        const saved = localStorage.getItem(root.dataset.themeKey);
+        if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+      } catch {
+        // Use the configured theme when browser storage is unavailable.
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+  </body>
+</html>

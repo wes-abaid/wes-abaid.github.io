@@ -1,0 +1,20 @@
+---
+import { site } from '../config/site';
+import { visibleCards } from '../config/layout';
+import ThemeSwitch from './ThemeSwitch.astro';
+
+const links = site.navigation.filter(({ target }) => visibleCards.some((card) => card.id === target));
+---
+
+<header class="site-header site-width">
+  <a href={import.meta.env.BASE_URL} class="brand inline-flex items-center gap-3">
+    <span class="monogram" aria-hidden="true">{site.initials}</span>
+    <span>{site.name}</span>
+  </a>
+  <nav aria-label="Main navigation">
+    <ul class="nav-list flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-7">
+      {links.map(({ label, target }) => <li><a href={`#${target}`}>{label}</a></li>)}
+    </ul>
+  </nav>
+  <ThemeSwitch />
+</header>

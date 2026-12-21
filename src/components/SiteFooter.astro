@@ -1,0 +1,11 @@
+---
+import { ArrowUp } from '@lucide/astro';
+import { site } from '../config/site';
+---
+
+<footer class="site-footer site-width flex flex-wrap items-center justify-between gap-3">
+  <span>© {new Date().getUTCFullYear()} {site.name}</span>
+  <a href="#top" class="text-link inline-flex items-center gap-2">
+    Back to top <ArrowUp size={14} aria-hidden="true" />
+  </a>
+</footer>

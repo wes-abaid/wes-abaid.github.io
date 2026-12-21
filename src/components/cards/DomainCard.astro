@@ -1,0 +1,19 @@
+---
+import type { DomainId } from '../../config/layout';
+import { domains } from '../../data/portfolio';
+import DomainIcon from '../DomainIcon.astro';
+
+interface Props {
+  domain: DomainId;
+}
+
+const { domain } = Astro.props;
+const { title, description, topics } = domains[domain];
+---
+
+<div class:list={['icon-tile', `domain-${domain}`]}><DomainIcon domain={domain} /></div>
+<h2 id={`${domain}-title`}>{title}</h2>
+<p>{description}</p>
+<ul class="tag-list">
+  {topics.map((topic) => <li>{topic}</li>)}
+</ul>

@@ -1,0 +1,12 @@
+---
+import { UserRound } from '@lucide/astro';
+import { site } from '../../config/site';
+import { profile } from '../../data/portfolio';
+---
+
+<div class="about-mark" aria-hidden="true">
+  <span>{site.initials}</span>
+</div>
+<h2 id="about-title" class="flex items-center gap-2"><UserRound size={18} aria-hidden="true" /> About me</h2>
+<p>{profile.about}</p>
+{profile.bio ? <p>{profile.bio}</p> : <p class="placeholder">Personal bio pending</p>}
