@@ -38,4 +38,6 @@ Set `profile.avatar` to change the circular image in Overview. Set `profile.link
 
 ## Deployment
 
-The repository is configured for the root of [`wes-abaid.github.io`](https://wes-abaid.github.io). With approval, select **GitHub Actions** under **Settings → Pages**, then manually run **Deploy portfolio to GitHub Pages**. The workflow installs locked dependencies, checks the code, builds `dist/`, and publishes the artifact. See the [Astro GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/) for the repository setup.
+The repository is configured for the root of [`wes-abaid.github.io`](https://wes-abaid.github.io), with `develop` as the production branch. Pushes to `develop` automatically install locked dependencies, check the code, build `dist/`, and publish the artifact. For a manual deployment, run **Deploy portfolio to GitHub Pages** from the Actions tab and select `develop`.
+
+When enabling publishing, select **GitHub Actions** under **Settings → Pages** and restrict the `github-pages` environment to deployments from `develop`. Keep the workflow definition in sync on the default branch so manual runs there use the current branch restriction. See the [Astro GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/) for repository setup.

@@ -5,7 +5,7 @@
 - [x] Initialize Astro, strict TypeScript, Tailwind CSS, and npm.
 - [x] Build a responsive Bento Grid with configurable cards, dark and light themes, and reusable navigation and footer.
 - [x] Add clearly labeled placeholder portfolio content and a working, on-demand tile-painting demo.
-- [x] Add canonical and Open Graph metadata, local artwork, and the manual GitHub Pages workflow.
+- [x] Add canonical and Open Graph metadata, local artwork, and the GitHub Pages workflow.
 - [x] Compact the homepage into a denser Bento Grid. All 11 cards fit in the first view at the tested laptop and desktop sizes (1280 × 768, 1366 × 768, and 1440 × 900).
 - [x] Add a circular profile image and LinkedIn, GitHub, and Resume shortcuts to Overview.
 
@@ -14,6 +14,7 @@
 - [x] Check the development server (HTTP 200), Astro diagnostics (zero errors or warnings), and production build.
 - [x] Verify the layout in Chrome at eight widths from 320 to 1440 px. Theme persistence, keyboard controls, reduced motion, demo hydration, and console checks passed.
 - [x] Measure the local production preview with Lighthouse mobile. Performance, accessibility, best practices, and SEO each scored 100.
+- [x] Configure `develop` for automatic and manual production deployments, with queued runs and validation before publishing.
 
 ## Before the first release
 
