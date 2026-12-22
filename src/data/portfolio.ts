@@ -1,8 +1,7 @@
 import type { DomainId } from '../config/layout';
 
 export const profile = {
-  introduction: 'A developer portfolio spanning games, backend systems, and applied AI.',
-  about: 'I am building this space to share playable experiments, technical write-ups, and notes on how each project was made.',
+  about: "Hi, I'm Wes, a software developer with 10 years of experience. I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.",
   bio: null as string | null,
   avatar: '/portfolio-art.webp',
   email: null as string | null,
@@ -44,6 +43,7 @@ export interface Project {
   title: string;
   description: string;
   domain: DomainId;
+  image?: { src: string; alt: string };
   tags?: string[];
   url?: string;
   placeholder?: boolean;
@@ -52,20 +52,32 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Game prototype',
-    description: 'Placeholder for a playable project and its development notes.',
+    description: 'A playable dungeon prototype for testing level layout and traversal.',
     domain: 'game',
+    image: {
+      src: '/projects/game-prototype.webp',
+      alt: 'Stone dungeon platforms and stairs around a glowing green objective',
+    },
     placeholder: true,
   },
   {
     title: 'Backend case study',
-    description: 'Placeholder for a service, its architecture, and technical decisions.',
+    description: 'A sample API case study covering service design and performance.',
     domain: 'backend',
+    image: {
+      src: '/projects/backend-case-study.webp',
+      alt: 'Three server racks connected by blue network cables',
+    },
     placeholder: true,
   },
   {
     title: 'Applied AI demo',
-    description: 'Placeholder for a model-powered feature and its evaluation.',
+    description: 'A sample model-powered workflow with checks for output quality.',
     domain: 'ai',
+    image: {
+      src: '/projects/applied-ai-demo.webp',
+      alt: 'Layers of violet glass nodes connected in a neural network',
+    },
     placeholder: true,
   },
 ];

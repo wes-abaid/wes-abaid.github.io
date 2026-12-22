@@ -27,7 +27,6 @@ const links = [
   <span class="overview-avatar" aria-hidden="true">{site.initials}</span>
 )}
 <h1 id="overview-title">{site.name}</h1>
-<p class="overview-description">{profile.introduction}</p>
 <ul class="overview-links flex flex-wrap justify-center gap-1.5" aria-label="Profile links">
   {links.map(({ label, url, iconPath, download, openInNewTab }) => {
     const Control = url ? 'a' : 'button';

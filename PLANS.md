@@ -9,6 +9,10 @@
 - [x] Compact the homepage into a denser Bento Grid. All 11 cards fit in the first view at the tested laptop and desktop sizes (1280 × 768, 1366 × 768, and 1440 × 900).
 - [x] Add a circular profile image and LinkedIn, GitHub, and Resume shortcuts to Overview. Open profile links in new tabs.
 - [x] Connect both Resume buttons to the configured PDF download.
+- [x] Swap the About me and Overview card positions and grid spans.
+- [x] Remove the Overview description.
+- [x] Add the About me biography, including 10 years of software development experience.
+- [x] Add Overview link spacing, simplify About me, blacken the dark theme backgrounds, and add scrollable project previews.
 
 ## Verification
 
@@ -19,7 +23,7 @@
 
 ## Before the first release
 
-- [ ] Replace placeholder content with real biography, projects, professional experience, and contact details.
+- [ ] Replace placeholder content with real projects, professional experience, and contact details.
 - [ ] Review content and enable GitHub Pages with GitHub Actions after approval.
 - [ ] Deploy with approval and verify the published site.
 

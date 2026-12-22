@@ -19,9 +19,13 @@ export interface CardLayout {
 
 // Array order controls reading and keyboard order. Use explicit grid lines only when they preserve that order.
 export const bentoLayout = [
-  { id: 'overview', tablet: { columns: 7 }, desktop: { columns: 5 } },
-  { id: 'about', tablet: { columns: 5 }, desktop: { columns: 3 } },
-  { id: 'projects', tablet: { columns: 7, rows: 2 }, desktop: { columns: 4, rows: 2 } },
+  { id: 'about', tablet: { columns: 7 }, desktop: { columns: 5 } },
+  { id: 'overview', tablet: { columns: 5 }, desktop: { columns: 3 } },
+  {
+    id: 'projects',
+    tablet: { columns: 7, rows: 2, minHeight: '20.5rem' },
+    desktop: { columns: 4, rows: 2, minHeight: '18rem' },
+  },
   { id: 'stack', tablet: { columns: 5 }, desktop: { columns: 4 } },
   { id: 'experience', tablet: { columns: 5 }, desktop: { columns: 4 } },
   { id: 'game', tablet: { columns: 4 }, desktop: { columns: 4 } },

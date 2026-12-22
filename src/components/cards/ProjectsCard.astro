@@ -1,26 +1,38 @@
 ---
-import { ArrowUpRight, FolderOpen } from '@lucide/astro';
-import { projects } from '../../data/portfolio';
-import DomainIcon from '../DomainIcon.astro';
+import { ArrowRight, FolderOpen } from '@lucide/astro';
+import { visibleCards } from '../../config/layout';
+import { domains, projects } from '../../data/portfolio';
+
+const visibleCardIds = new Set(visibleCards.map(({ id }) => id));
 ---
 
 <h2 id="projects-title" class="card-heading"><FolderOpen size={20} aria-hidden="true" /> Featured projects</h2>
 
 {projects.length > 0 ? (
-  <ul class="project-list">
-    {projects.map((project) => (
-      <li class="project-item">
-        <div class:list={['icon-tile', `domain-${project.domain}`]}><DomainIcon domain={project.domain} size={19} /></div>
-        <div class="project-copy">
-          <div class="project-heading">
-            <h3>{project.title}</h3>
-            {project.placeholder && <span class="placeholder">Placeholder</span>}
-          </div>
-          <p>{project.description}</p>
-          {Boolean(project.tags?.length) && <ul class="tag-list">{project.tags?.map((tag) => <li>{tag}</li>)}</ul>}
-        </div>
-        {project.url && <a href={project.url} class="icon-link" aria-label={`Open ${project.title}`}><ArrowUpRight size={18} aria-hidden="true" /></a>}
-      </li>
-    ))}
-  </ul>
+  <div class="project-scroll" role="region" aria-label="Project list" tabindex="0">
+    <ul class="project-list">
+      {projects.map(({ title, description, domain, image, tags, url, placeholder }) => {
+        const href = url ?? (placeholder && visibleCardIds.has(domain) ? `#${domain}` : undefined);
+        return (
+          <li class="project-item">
+            {image && <img class="project-image" src={image.src} alt={image.alt} width="600" height="400" loading="lazy" decoding="async" />}
+            <div class="project-copy">
+              <div class="project-heading">
+                <h3>{title}</h3>
+                {placeholder && <span class="placeholder">Placeholder</span>}
+              </div>
+              <p>{description}</p>
+              {Boolean(tags?.length) && <ul class="tag-list">{tags?.map((tag) => <li>{tag}</li>)}</ul>}
+              {href && (
+                <a href={href} class="project-link" aria-label={url ? `View project ${title}` : undefined}>
+                  {url ? 'View project' : domains[domain].title}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 ) : <p class="placeholder">Project details pending</p>}
