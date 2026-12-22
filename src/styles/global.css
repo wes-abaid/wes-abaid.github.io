@@ -3,13 +3,13 @@
 :root {
   --font-ui: "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --site-width: 88rem;
+  --site-width: 94rem;
   --site-gutter: clamp(0.75rem, 2vw, 1.75rem);
   --grid-gap: clamp(0.5rem, 0.9vw, 0.75rem);
   --grid-mobile: 1;
   --grid-tablet: 12;
   --grid-desktop: 12;
-  --card-padding: clamp(0.875rem, 1.35vw, 1.125rem);
+  --card-padding: clamp(1rem, 1.5vw, 1.25rem);
   --card-radius: 0.75rem;
   --icon-radius: 0.65rem;
   --card-shadow: 0 1px 2px rgb(0 0 0 / 12%);
@@ -302,16 +302,17 @@ button[hidden] { display: none; }
   font: 500 0.7rem/1.5 var(--font-mono);
 }
 
-.projects-card { display: flex; flex-direction: column; }
-.project-scroll {
-  max-block-size: 23rem;
+.projects-card, .experience-card { display: flex; flex-direction: column; }
+.project-scroll, .experience-scroll {
   overflow-y: auto;
   margin-top: 0.625rem;
   padding-inline-end: 0.375rem;
   scroll-padding-block: 0.375rem;
   scrollbar-gutter: stable;
 }
-.project-scroll:focus-visible { outline-offset: 2px; }
+.project-scroll { max-block-size: 26rem; }
+.experience-scroll { max-block-size: 17rem; }
+.project-scroll:focus-visible, .experience-scroll:focus-visible { outline-offset: 2px; }
 .project-list { display: grid; gap: 0.625rem; }
 .project-item {
   border: 1px solid var(--line);
@@ -354,9 +355,54 @@ button[hidden] { display: none; }
 }
 .stack-list li { display: grid; justify-items: center; align-content: start; gap: 0.3rem; text-align: center; }
 .stack-icon { display: grid; width: 1.35rem; place-items: center; }
-.experience-list { display: grid; gap: 1rem; margin-top: 1rem; }
-.experience-list li { padding-inline-start: 0.8rem; border-inline-start: 2px solid var(--line); }
-.experience-list p { margin-top: 0.125rem; }
+.benefits-card { container-type: inline-size; }
+.benefits-graphic { display: grid; gap: 0.4rem; margin-block-start: 0.65rem; }
+.benefit-indicator {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--icon-radius);
+  background: var(--surface-raised);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+.benefit-indicator svg, .benefit-change { color: var(--accent); }
+.benefit-label { font-weight: 700; }
+.benefit-change { font: 600 0.7rem/1.3 var(--font-mono); }
+
+@container (width >= 17rem) {
+  .benefits-graphic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .benefit-indicator {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    padding: 0.5rem;
+  }
+}
+
+.experience-card h2 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+.experience-list { display: grid; gap: 1.25rem; padding: 0.25rem 0 0.25rem 0.375rem; }
+.experience-list li {
+  position: relative;
+  padding-inline-start: 1.05rem;
+  border-inline-start: 2px solid var(--accent);
+}
+.experience-list li::before {
+  position: absolute;
+  inset-block-start: 0.2rem;
+  inset-inline-start: -0.375rem;
+  width: 0.625rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+}
+.experience-list h3 { line-height: 1.3; }
+.experience-list .experience-company { margin-top: 0.125rem; }
+.experience-list .experience-period { margin-top: 0; color: var(--soft); font-size: 0.78rem; }
 .resume-card .button, .contact-list { margin-top: 0.55rem; }
 
 .playground-content { display: grid; align-items: start; gap: 0.75rem; }
@@ -391,7 +437,9 @@ button[hidden] { display: none; }
   .bento-grid { grid-template-columns: repeat(var(--grid-tablet), minmax(0, 1fr)); }
   .bento-card { grid-column: var(--tablet-column); grid-row: var(--tablet-row); min-height: var(--tablet-height); }
   .intro-card { min-height: max(12.5rem, var(--tablet-height)); }
-  .project-scroll { flex: 1; min-block-size: 0; max-block-size: none; contain: size; }
+  .project-scroll, .experience-scroll { flex: 1; min-block-size: 0; contain: size; }
+  .project-scroll { max-block-size: none; }
+  .experience-scroll { max-block-size: 20rem; }
   .playground-content { grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); }
   .tile-painter { justify-self: end; width: min(100%, 11rem); }
 }
@@ -406,7 +454,7 @@ button[hidden] { display: none; }
 }
 
 @media (width >= 64rem) and (height <= 50rem) {
-  :root { --card-padding: 0.875rem; --grid-gap: 0.4375rem; }
+  :root { --card-padding: 1rem; --grid-gap: 0.5rem; }
 
   .overview-avatar { width: 4rem; }
   .about-card p { margin-top: 0.5rem; }

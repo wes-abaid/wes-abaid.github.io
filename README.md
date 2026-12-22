@@ -2,7 +2,7 @@
 
 A personal portfolio for showcasing my work across game development, backend development, and AI engineering.
 
-The site uses a responsive Bento Grid to organize projects, technical skills, experience, and demos. Astro generates the static pages, strict TypeScript checks the code, and Tailwind CSS, CSS Grid, and Flexbox provide the styling and layout. A small React island uses Motion for the interactive tile painter. Lucide and Simple Icons provide interface and technology icons.
+The site uses a responsive Bento Grid to organize projects, technical skills, work history, development benefits, and demos. Astro generates the static pages, strict TypeScript checks the code, and Tailwind CSS, CSS Grid, and Flexbox provide the styling and layout. A small React island uses Motion for the interactive tile painter. Lucide and Simple Icons provide interface and technology icons.
 
 ## Development status
 
@@ -28,15 +28,17 @@ npm run preview
 | Default theme and saved preference key | [`src/config/theme.ts`](src/config/theme.ts) |
 | Colors, typography, spacing, borders, shadows, motion, and grid breakpoints | [`src/styles/global.css`](src/styles/global.css) |
 | Card order, visibility, spans, grid positions, and minimum heights | [`src/config/layout.ts`](src/config/layout.ts) |
-| Bio, domains, projects, experience, contact, resume, and demo content | [`src/data/portfolio.ts`](src/data/portfolio.ts) |
+| Bio, domains, development benefits, projects, experience, contact, resume, and demo content | [`src/data/portfolio.ts`](src/data/portfolio.ts) |
 | Technology names and logos | [`src/data/technologies.ts`](src/data/technologies.ts) |
 | Illustration, favicon, resume PDF, and future static assets | [`public/`](public/) |
 
-The grid uses one column below 640 px and 12 tracks at the tablet and desktop breakpoints. Reorder cards in the layout array to change reading and tab order. Set `visible: false` to hide a card. Use `columns`, `rows`, `column`, `row`, and `minHeight` per viewport to tune placement. Keep positions aligned with the configured track count and reading order.
+The grid uses one column below 640 px and 12 tracks at the tablet and desktop breakpoints. Reorder cards in the layout array to change reading and tab order. Set `visible: false` to hide a card. Use `columns`, `rows`, `column`, `row`, and `minHeight` per viewport to tune placement. Keep positions aligned with the configured track count and reading order. Featured projects spans three rows on desktop and Professional Journey spans two. The Game Development, Backend Development, and AI Engineering cards can be enabled through the layout configuration.
 
 Set `profile.avatar` to change the circular image in Overview. Set `profile.linkedin` and the GitHub entry in `profile.socials` to update the Overview links. Profile links open in new tabs. To replace the resume, put the new PDF in `public/documents/` and update `profile.resume.url` to its `/documents/` path. Set `profile.resume.filename` to the name visitors should see when they download it. Both Resume buttons use these settings.
 
-To replace a Featured projects placeholder, edit its title, description, image, and URL in `src/data/portfolio.ts`, then remove its `placeholder` flag. Store project images in `public/projects/` and use a `/projects/` path. Placeholder links open the corresponding portfolio sections.
+To replace a Featured projects placeholder, edit its title, description, image, and URL in `src/data/portfolio.ts`, then remove its `placeholder` flag. Store project images in `public/projects/` and use a `/projects/` path. Placeholder links open related portfolio sections.
+
+Replace the sample Professional Journey entries in the `experience` array in `src/data/portfolio.ts`. List the newest role first.
 
 ## Deployment
 

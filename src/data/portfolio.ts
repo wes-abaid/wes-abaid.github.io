@@ -1,4 +1,4 @@
-import type { DomainId } from '../config/layout';
+import type { CardId, DomainId } from '../config/layout';
 
 export const profile = {
   about: "Hi, I'm Wes, a software developer with 10 years of experience. I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.",
@@ -47,6 +47,7 @@ export interface Project {
   tags?: string[];
   url?: string;
   placeholder?: boolean;
+  relatedCard?: { id: CardId; label: string };
 }
 
 export const projects: Project[] = [
@@ -59,6 +60,7 @@ export const projects: Project[] = [
       alt: 'Stone dungeon platforms and stairs around a glowing green objective',
     },
     placeholder: true,
+    relatedCard: { id: 'playground', label: 'Try the tile painter' },
   },
   {
     title: 'Backend case study',
@@ -69,6 +71,7 @@ export const projects: Project[] = [
       alt: 'Three server racks connected by blue network cables',
     },
     placeholder: true,
+    relatedCard: { id: 'stack', label: 'Explore the tech stack' },
   },
   {
     title: 'Applied AI demo',
@@ -79,8 +82,15 @@ export const projects: Project[] = [
       alt: 'Layers of violet glass nodes connected in a neural network',
     },
     placeholder: true,
+    relatedCard: { id: 'benefits', label: 'Development benefits' },
   },
 ];
+
+export const developmentBenefits = [
+  { label: 'Efficiency', trend: 'up' },
+  { label: 'Development speed', trend: 'up' },
+  { label: 'Cost', trend: 'down' },
+] as const;
 
 export interface Experience {
   role: string;
@@ -89,7 +99,13 @@ export interface Experience {
   description?: string;
 }
 
-export const experience: Experience[] = [];
+export const experience: Experience[] = [
+  { role: 'Software Engineer', organization: 'Sample Company A', period: '2024–Present' },
+  { role: 'Software Engineer', organization: 'Sample Company B', period: '2022–2024' },
+  { role: 'Software Engineer', organization: 'Sample Company C', period: '2020–2022' },
+  { role: 'Software Engineer', organization: 'Sample Company D', period: '2018–2020' },
+  { role: 'Software Engineer', organization: 'Sample Company E', period: '2016–2018' },
+];
 
 export const playground = {
   title: 'Tile painter',

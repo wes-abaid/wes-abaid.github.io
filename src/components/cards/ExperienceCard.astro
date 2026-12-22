@@ -1,17 +1,19 @@
 ---
-import { BriefcaseBusiness } from '@lucide/astro';
 import { experience } from '../../data/portfolio';
 ---
 
-<h2 id="experience-title" class="card-heading"><BriefcaseBusiness size={20} aria-hidden="true" /> Experience</h2>
+<h2 id="experience-title">Professional Journey</h2>
 {experience.length ? (
-  <ol class="experience-list">
-    {experience.map(({ role, organization, period, description }) => (
-      <li>
-        <h3>{role}</h3>
-        <p>{organization} · {period}</p>
-        {description && <p>{description}</p>}
-      </li>
-    ))}
-  </ol>
+  <div class="experience-scroll" role="region" aria-label="Work history timeline" tabindex="0">
+    <ol class="experience-list">
+      {experience.map(({ role, organization, period, description }) => (
+        <li>
+          <h3>{role}</h3>
+          <p class="experience-company">{organization}</p>
+          <p class="experience-period">{period}</p>
+          {description && <p>{description}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
 ) : <p class="placeholder">Professional experience pending</p>}

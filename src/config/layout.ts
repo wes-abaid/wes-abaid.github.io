@@ -1,5 +1,5 @@
 export type DomainId = 'game' | 'backend' | 'ai';
-export type CardId = DomainId | 'overview' | 'about' | 'projects' | 'stack' | 'experience' | 'playground' | 'resume' | 'contact';
+export type CardId = DomainId | 'overview' | 'about' | 'projects' | 'stack' | 'experience' | 'benefits' | 'playground' | 'resume' | 'contact';
 
 interface Placement {
   columns: number;
@@ -23,14 +23,19 @@ export const bentoLayout = [
   { id: 'overview', tablet: { columns: 5 }, desktop: { columns: 3 } },
   {
     id: 'projects',
-    tablet: { columns: 7, rows: 2, minHeight: '20.5rem' },
-    desktop: { columns: 4, rows: 2, minHeight: '18rem' },
+    tablet: { columns: 7, rows: 2, minHeight: '24rem' },
+    desktop: { columns: 4, rows: 3, minHeight: '18rem' },
   },
-  { id: 'stack', tablet: { columns: 5 }, desktop: { columns: 4 } },
-  { id: 'experience', tablet: { columns: 5 }, desktop: { columns: 4 } },
-  { id: 'game', tablet: { columns: 4 }, desktop: { columns: 4 } },
-  { id: 'backend', tablet: { columns: 4 }, desktop: { columns: 4 } },
-  { id: 'ai', tablet: { columns: 4 }, desktop: { columns: 4 } },
+  {
+    id: 'experience',
+    tablet: { columns: 5, rows: 2, minHeight: '21rem' },
+    desktop: { columns: 4, rows: 2, minHeight: '21rem' },
+  },
+  { id: 'benefits', tablet: { columns: 6 }, desktop: { columns: 4 } },
+  { id: 'game', visible: false, tablet: { columns: 6 }, desktop: { columns: 4 } },
+  { id: 'stack', tablet: { columns: 6 }, desktop: { columns: 4 } },
+  { id: 'backend', visible: false, tablet: { columns: 6 }, desktop: { columns: 4 } },
+  { id: 'ai', visible: false, tablet: { columns: 4 }, desktop: { columns: 4 } },
   { id: 'playground', tablet: { columns: 12 }, desktop: { columns: 6 } },
   { id: 'resume', tablet: { columns: 6 }, desktop: { columns: 3 } },
   { id: 'contact', tablet: { columns: 6 }, desktop: { columns: 3 } },
