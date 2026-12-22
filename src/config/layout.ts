@@ -33,12 +33,12 @@ export const bentoLayout = [
   },
   { id: 'benefits', tablet: { columns: 6 }, desktop: { columns: 4 } },
   { id: 'game', visible: false, tablet: { columns: 6 }, desktop: { columns: 4 } },
+  { id: 'stack', tablet: { columns: 6, rows: 2 }, desktop: { columns: 4, rows: 2 } },
   { id: 'resume', tablet: { columns: 6 }, desktop: { columns: 4 } },
-  { id: 'stack', tablet: { columns: 12 }, desktop: { columns: 9 } },
   { id: 'backend', visible: false, tablet: { columns: 6 }, desktop: { columns: 4 } },
   { id: 'ai', visible: false, tablet: { columns: 4 }, desktop: { columns: 4 } },
-  { id: 'contact', tablet: { columns: 4 }, desktop: { columns: 3 } },
-  { id: 'playground', tablet: { columns: 8 }, desktop: { columns: 12 } },
+  { id: 'contact', tablet: { columns: 5 }, desktop: { columns: 4 } },
+  { id: 'playground', tablet: { columns: 7 }, desktop: { columns: 12 } },
 ] satisfies CardLayout[];
 
 export const visibleCards: CardLayout[] = (bentoLayout as CardLayout[]).filter((card) => card.visible !== false);

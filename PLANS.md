@@ -16,6 +16,8 @@
 - [x] Increase card spacing, place Development benefits in the Experience slot, and extend Featured projects through the former AI Engineering slot on desktop.
 - [x] Add the scrollable Professional Journey timeline across the former Tech stack and Game Development slots, and move Tech stack to the former Backend Development slot.
 - [x] Enlarge the cards, simplify the development benefit arrows, and expand Tech stack with 20 technology logos.
+- [x] Shorten the benefit arrows, place the four-column Tech stack across two rows, and add the Gmail composer shortcut.
+- [x] Make the Tech stack skills list vertically scrollable and reduce the icon size.
 
 ## Verification
 
@@ -26,7 +28,7 @@
 
 ## Before the first release
 
-- [ ] Replace placeholder content with real projects, professional experience, and contact details.
+- [ ] Replace placeholder content with real projects and professional experience.
 - [ ] Review content and enable GitHub Pages with GitHub Actions after approval.
 - [ ] Deploy with approval and verify the published site.
 

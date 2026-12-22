@@ -43,6 +43,7 @@
   --logo-flutter: #62c1f4;
   --logo-claude: #e39a7c;
   --logo-qwen: #b7a5ff;
+  --logo-gmail: #ff8b81;
   --benefit-rise: #87aaf1;
   --benefit-fall: #a4aec3;
   color-scheme: dark;
@@ -78,6 +79,7 @@
   --logo-flutter: #126d9e;
   --logo-claude: #9a4f37;
   --logo-qwen: #5a46b9;
+  --logo-gmail: #b52f25;
   --benefit-rise: #5575b4;
   --benefit-fall: #4f596e;
   color-scheme: light;
@@ -219,6 +221,7 @@ button[hidden] { display: none; }
 .card-heading > svg { flex: none; color: var(--accent); }
 
 .intro-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -226,6 +229,22 @@ button[hidden] { display: none; }
   min-height: max(13.25rem, var(--mobile-height));
   text-align: center;
 }
+
+.overview-email {
+  position: absolute;
+  inset-block-start: var(--card-padding);
+  inset-inline-end: var(--card-padding);
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--logo-gmail);
+  transition: border-color var(--transition-time) ease;
+}
+.overview-email:hover { border-color: var(--logo-gmail); }
 
 .overview-avatar {
   display: grid;
@@ -321,7 +340,7 @@ button[hidden] { display: none; }
 }
 
 .projects-card, .experience-card { display: flex; flex-direction: column; }
-.project-scroll, .experience-scroll {
+.project-scroll, .experience-scroll, .stack-scroll {
   overflow-y: auto;
   margin-top: 0.625rem;
   padding-inline-end: 0.375rem;
@@ -330,7 +349,7 @@ button[hidden] { display: none; }
 }
 .project-scroll { max-block-size: 27rem; }
 .experience-scroll { max-block-size: 17rem; }
-.project-scroll:focus-visible, .experience-scroll:focus-visible { outline-offset: 2px; }
+.project-scroll:focus-visible, .experience-scroll:focus-visible, .stack-scroll:focus-visible { outline-offset: 2px; }
 .project-list { display: grid; gap: 0.625rem; }
 .project-item {
   border: 1px solid var(--line);
@@ -361,19 +380,19 @@ button[hidden] { display: none; }
 }
 .project-link:hover { text-decoration: underline; }
 
+.stack-scroll { max-block-size: 14rem; margin-top: 1rem; }
 .stack-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem 0.5rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.875rem 0.375rem;
   color: var(--text);
-  font-size: 0.8125rem;
+  font-size: clamp(0.75rem, 1.25vw, 0.8125rem);
   font-weight: 600;
   line-height: 1.3;
 }
 .stack-list li { display: grid; justify-items: center; align-content: start; gap: 0.3rem; text-align: center; }
-.stack-icon { display: grid; width: 3rem; height: 1.75rem; place-items: center; }
-.stack-icon img { width: 3rem; height: 1.75rem; object-fit: contain; }
+.stack-icon { display: grid; width: 2.625rem; height: 1.5rem; place-items: center; }
+.stack-icon img { width: 2.625rem; height: 1.5rem; object-fit: contain; }
 .stack-icon-dark, :root[data-theme="dark"] .stack-icon-light { display: none; }
 :root[data-theme="dark"] .stack-icon-dark { display: block; }
 
@@ -393,7 +412,7 @@ button[hidden] { display: none; }
 .benefit-label { align-self: end; font-size: 0.875rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
 .benefit-arrow {
   width: 1.5rem;
-  height: 3.15rem;
+  height: 2.125rem;
   background: var(--benefit-rise);
   clip-path: polygon(50% 0, 100% 32%, 70% 32%, 70% 100%, 30% 100%, 30% 32%, 0 32%);
 }
@@ -457,7 +476,6 @@ button[hidden] { display: none; }
   .project-scroll, .experience-scroll { flex: 1; min-block-size: 0; contain: size; }
   .project-scroll { max-block-size: none; }
   .experience-scroll { max-block-size: 20rem; }
-  .stack-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .playground-content { grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); }
   .tile-painter { justify-self: end; width: min(100%, 11rem); }
 }
@@ -466,7 +484,6 @@ button[hidden] { display: none; }
   .bento-grid { grid-template-columns: repeat(var(--grid-desktop), minmax(0, 1fr)); }
   .bento-card { grid-column: var(--desktop-column); grid-row: var(--desktop-row); min-height: var(--desktop-height); }
   .intro-card { min-height: max(13.25rem, var(--desktop-height)); }
-  .stack-list { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .playground-content { grid-template-columns: minmax(0, 1fr) auto; }
   .tile-painter { display: grid; grid-template-columns: 10rem 4.25rem; gap: 0.65rem; align-items: center; width: auto; }
   .tile-controls { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 0; }

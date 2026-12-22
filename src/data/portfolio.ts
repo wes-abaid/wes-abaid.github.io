@@ -4,7 +4,7 @@ export const profile = {
   about: "Hi, I'm Wes, a software developer with 10 years of experience. I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.",
   bio: null as string | null,
   avatar: '/portfolio-art.webp',
-  email: null as string | null,
+  email: 'waseeq.but@gmail.com' as string | null,
   resume: {
     url: '/documents/Resume_Senior_Game_Developer_Updated_26_10_2024.pdf',
     filename: 'Wes-Abaid-Resume.pdf',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
       alt: 'Layers of violet glass nodes connected in a neural network',
     },
     placeholder: true,
-    relatedCard: { id: 'benefits', label: 'Development benefits' },
+    relatedCard: { id: 'benefits', label: 'What I bring to your team' },
   },
 ];
 

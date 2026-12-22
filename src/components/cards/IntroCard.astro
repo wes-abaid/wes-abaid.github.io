@@ -1,6 +1,6 @@
 ---
 import { FileText } from '@lucide/astro';
-import { siGithub } from 'simple-icons';
+import { siGithub, siGmail } from 'simple-icons';
 import { visibleCards } from '../../config/layout';
 import { site } from '../../config/site';
 import { profile } from '../../data/portfolio';
@@ -21,6 +21,17 @@ const links = [
 ];
 ---
 
+{profile.email && (
+  <a
+    class="overview-email"
+    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Compose an email in Gmail (opens in a new tab)"
+  >
+    <BrandIcon path={siGmail.path} size={20} />
+  </a>
+)}
 {profile.avatar ? (
   <img class="overview-avatar" src={profile.avatar} width="80" height="80" alt="" decoding="async" />
 ) : (
