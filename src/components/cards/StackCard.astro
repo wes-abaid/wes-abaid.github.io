@@ -6,10 +6,19 @@ import BrandIcon from '../BrandIcon.astro';
 
 <h2 id="stack-title" class="card-heading"><Layers size={20} aria-hidden="true" /> Tech stack</h2>
 <ul class="stack-list">
-  {technologies.map(({ name, icon, color }) => (
+  {technologies.map((technology) => (
     <li>
-      <span class="stack-icon" style={{ color }}><BrandIcon path={icon.path} size={19} /></span>
-      <span>{name}</span>
+      <span class="stack-icon">
+        {'icon' in technology ? (
+          <span style={{ color: technology.color }}><BrandIcon path={technology.icon.path} size={26} /></span>
+        ) : (
+          <>
+            <img class:list={[technology.darkSrc && 'stack-icon-light']} src={technology.src} alt="" width="48" height="28" loading="lazy" decoding="async" />
+            {technology.darkSrc && <img class="stack-icon-dark" src={technology.darkSrc} alt="" width="48" height="28" loading="lazy" decoding="async" />}
+          </>
+        )}
+      </span>
+      <span>{technology.name}</span>
     </li>
   ))}
 </ul>

@@ -23,22 +23,22 @@ export const bentoLayout = [
   { id: 'overview', tablet: { columns: 5 }, desktop: { columns: 3 } },
   {
     id: 'projects',
-    tablet: { columns: 7, rows: 2, minHeight: '24rem' },
-    desktop: { columns: 4, rows: 3, minHeight: '18rem' },
+    tablet: { columns: 7, rows: 2, minHeight: '25rem' },
+    desktop: { columns: 4, rows: 3, minHeight: '19rem' },
   },
   {
     id: 'experience',
-    tablet: { columns: 5, rows: 2, minHeight: '21rem' },
-    desktop: { columns: 4, rows: 2, minHeight: '21rem' },
+    tablet: { columns: 5, rows: 2, minHeight: '21.5rem' },
+    desktop: { columns: 4, rows: 2, minHeight: '21.5rem' },
   },
   { id: 'benefits', tablet: { columns: 6 }, desktop: { columns: 4 } },
   { id: 'game', visible: false, tablet: { columns: 6 }, desktop: { columns: 4 } },
-  { id: 'stack', tablet: { columns: 6 }, desktop: { columns: 4 } },
+  { id: 'resume', tablet: { columns: 6 }, desktop: { columns: 4 } },
+  { id: 'stack', tablet: { columns: 12 }, desktop: { columns: 9 } },
   { id: 'backend', visible: false, tablet: { columns: 6 }, desktop: { columns: 4 } },
   { id: 'ai', visible: false, tablet: { columns: 4 }, desktop: { columns: 4 } },
-  { id: 'playground', tablet: { columns: 12 }, desktop: { columns: 6 } },
-  { id: 'resume', tablet: { columns: 6 }, desktop: { columns: 3 } },
-  { id: 'contact', tablet: { columns: 6 }, desktop: { columns: 3 } },
+  { id: 'contact', tablet: { columns: 4 }, desktop: { columns: 3 } },
+  { id: 'playground', tablet: { columns: 8 }, desktop: { columns: 12 } },
 ] satisfies CardLayout[];
 
 export const visibleCards: CardLayout[] = (bentoLayout as CardLayout[]).filter((card) => card.visible !== false);

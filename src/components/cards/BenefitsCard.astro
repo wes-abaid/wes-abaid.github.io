@@ -1,23 +1,17 @@
 ---
-import { Gauge, TrendingDown, TrendingUp } from '@lucide/astro';
+import { Gauge } from '@lucide/astro';
 import { developmentBenefits } from '../../data/portfolio';
 
-const trends = {
-  up: { Icon: TrendingUp, change: 'Increased' },
-  down: { Icon: TrendingDown, change: 'Reduced' },
-};
+const changes = { up: 'Increased', down: 'Reduced' };
 ---
 
 <h2 id="benefits-title" class="card-heading"><Gauge size={20} aria-hidden="true" /> Development benefits</h2>
 <ul class="benefits-graphic">
-  {developmentBenefits.map(({ label, trend }) => {
-    const { Icon, change } = trends[trend];
-    return (
-      <li class="benefit-indicator">
-        <Icon size={23} aria-hidden="true" />
-        <span class="benefit-label">{label}</span>
-        <span class="benefit-change">{change}</span>
-      </li>
-    );
-  })}
+  {developmentBenefits.map(({ label, trend }) => (
+    <li class="benefit-indicator">
+      <span class="benefit-label">{label}</span>
+      <span class="benefit-arrow" data-trend={trend} aria-hidden="true"></span>
+      <span class="benefit-change">{changes[trend]}</span>
+    </li>
+  ))}
 </ul>

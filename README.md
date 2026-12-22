@@ -32,13 +32,15 @@ npm run preview
 | Technology names and logos | [`src/data/technologies.ts`](src/data/technologies.ts) |
 | Illustration, favicon, resume PDF, and future static assets | [`public/`](public/) |
 
-The grid uses one column below 640 px and 12 tracks at the tablet and desktop breakpoints. Reorder cards in the layout array to change reading and tab order. Set `visible: false` to hide a card. Use `columns`, `rows`, `column`, `row`, and `minHeight` per viewport to tune placement. Keep positions aligned with the configured track count and reading order. Featured projects spans three rows on desktop and Professional Journey spans two. The Game Development, Backend Development, and AI Engineering cards can be enabled through the layout configuration.
+The grid uses one column below 640 px and 12 tracks at the tablet and desktop breakpoints. Reorder cards in the layout array to change reading and tab order. Set `visible: false` to hide a card. Use `columns`, `rows`, `column`, `row`, and `minHeight` per viewport to tune placement. Keep positions aligned with the configured track count and reading order. Featured projects spans three rows on desktop and Professional Journey spans two. Tech stack spans nine desktop columns and all tablet columns. The Game Development, Backend Development, and AI Engineering cards can be enabled through the layout configuration.
 
 Set `profile.avatar` to change the circular image in Overview. Set `profile.linkedin` and the GitHub entry in `profile.socials` to update the Overview links. Profile links open in new tabs. To replace the resume, put the new PDF in `public/documents/` and update `profile.resume.url` to its `/documents/` path. Set `profile.resume.filename` to the name visitors should see when they download it. Both Resume buttons use these settings.
 
 To replace a Featured projects placeholder, edit its title, description, image, and URL in `src/data/portfolio.ts`, then remove its `placeholder` flag. Store project images in `public/projects/` and use a `/projects/` path. Placeholder links open related portfolio sections.
 
 Replace the sample Professional Journey entries in the `experience` array in `src/data/portfolio.ts`. List the newest role first.
+
+Edit `src/data/technologies.ts` to change Tech stack. Extra logos are stored in `public/technologies/`. [C# from Devicon](https://github.com/devicons/devicon/blob/master/icons/csharp/csharp-original.svg), [Phaser brand assets](https://phaser.io/download/logo), [libGDX brand assets](https://libgdx.com/brand/), and [Codex app icon](https://a.storyblok.com/f/310467/816x816/de8be483d3/codex-app.png).
 
 ## Deployment
 

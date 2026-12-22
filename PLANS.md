@@ -15,6 +15,7 @@
 - [x] Add Overview link spacing, simplify About me, blacken the dark theme backgrounds, and add scrollable project previews.
 - [x] Increase card spacing, place Development benefits in the Experience slot, and extend Featured projects through the former AI Engineering slot on desktop.
 - [x] Add the scrollable Professional Journey timeline across the former Tech stack and Game Development slots, and move Tech stack to the former Backend Development slot.
+- [x] Enlarge the cards, simplify the development benefit arrows, and expand Tech stack with 20 technology logos.
 
 ## Verification
 
