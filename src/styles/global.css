@@ -44,8 +44,7 @@
   --logo-claude: #e39a7c;
   --logo-qwen: #b7a5ff;
   --logo-gmail: #ff8b81;
-  --benefit-rise: #87aaf1;
-  --benefit-fall: #a4aec3;
+  --benefit-fall: #83b492;
   color-scheme: dark;
 }
 
@@ -80,8 +79,7 @@
   --logo-claude: #9a4f37;
   --logo-qwen: #5a46b9;
   --logo-gmail: #b52f25;
-  --benefit-rise: #5575b4;
-  --benefit-fall: #4f596e;
+  --benefit-fall: #4c6d54;
   color-scheme: light;
 }
 
@@ -413,7 +411,7 @@ button[hidden] { display: none; }
 .benefit-arrow {
   width: 1.5rem;
   height: 2.125rem;
-  background: var(--benefit-rise);
+  background: var(--accent);
   clip-path: polygon(50% 0, 100% 32%, 70% 32%, 70% 100%, 30% 100%, 30% 32%, 0 32%);
 }
 .benefit-arrow[data-trend="down"] { background: var(--benefit-fall); rotate: 180deg; }
