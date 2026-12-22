@@ -18,6 +18,12 @@
 - [x] Enlarge the cards, simplify the development benefit arrows, and expand Tech stack with 20 technology logos.
 - [x] Shorten and theme the green benefit arrows, place the four-column Tech stack across two rows, and add the Gmail composer shortcut.
 - [x] Make the Tech stack skills list vertically scrollable and reduce the icon size.
+- [x] Add role tags and shorten the About me introduction.
+- [x] Link the vertical About me role buttons to Specialities and replace Interactive Demo with specialty cards that open related project previews.
+- [x] Use smaller About me role buttons and matching title case in Specialities.
+- [x] Update the About me description with the software industry summary.
+- [x] Increase the gap between the Overview name and profile links.
+- [x] Arrange the About me role buttons horizontally with wrapping on narrow screens.
 
 ## Verification
 

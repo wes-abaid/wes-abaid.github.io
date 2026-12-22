@@ -1,5 +1,5 @@
 export type DomainId = 'game' | 'backend' | 'ai';
-export type CardId = DomainId | 'overview' | 'about' | 'projects' | 'stack' | 'experience' | 'benefits' | 'playground' | 'resume' | 'contact';
+export type CardId = DomainId | 'overview' | 'about' | 'projects' | 'stack' | 'experience' | 'benefits' | 'specialties' | 'resume' | 'contact';
 
 interface Placement {
   columns: number;
@@ -38,7 +38,7 @@ export const bentoLayout = [
   { id: 'backend', visible: false, tablet: { columns: 6 }, desktop: { columns: 4 } },
   { id: 'ai', visible: false, tablet: { columns: 4 }, desktop: { columns: 4 } },
   { id: 'contact', tablet: { columns: 5 }, desktop: { columns: 4 } },
-  { id: 'playground', tablet: { columns: 7 }, desktop: { columns: 12 } },
+  { id: 'specialties', tablet: { columns: 7 }, desktop: { columns: 12 } },
 ] satisfies CardLayout[];
 
 export const visibleCards: CardLayout[] = (bentoLayout as CardLayout[]).filter((card) => card.visible !== false);

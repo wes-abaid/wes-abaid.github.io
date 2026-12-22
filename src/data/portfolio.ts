@@ -1,7 +1,42 @@
 import type { CardId, DomainId } from '../config/layout';
 
+interface Specialty {
+  id: string;
+  role: string;
+  title: string;
+  description: string;
+  domain: DomainId;
+  projectId: string;
+}
+
 export const profile = {
-  about: "Hi, I'm Wes, a software developer with 10 years of experience. I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.",
+  specialties: [
+    {
+      id: 'specialty-web',
+      role: 'Full Stack Web Developer',
+      title: 'Full Stack Web Development',
+      description: 'Responsive interfaces, APIs, and backend services.',
+      domain: 'backend',
+      projectId: 'project-backend-case-study',
+    },
+    {
+      id: 'specialty-game',
+      role: 'Full Stack Game Developer',
+      title: 'Full Stack Game Development',
+      description: 'Gameplay systems, tools, and playable prototypes.',
+      domain: 'game',
+      projectId: 'project-game-prototype',
+    },
+    {
+      id: 'specialty-ai',
+      role: 'AI Engineer',
+      title: 'AI Engineering and Integration',
+      description: 'Model integration, evaluation, and AI-powered workflows.',
+      domain: 'ai',
+      projectId: 'project-applied-ai-demo',
+    },
+  ] satisfies Specialty[],
+  about: 'With 10 years of experience in software industry, I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.',
   bio: null as string | null,
   avatar: '/portfolio-art.webp',
   email: 'waseeq.but@gmail.com' as string | null,
@@ -40,6 +75,7 @@ export const domains: Record<DomainId, Domain> = {
 };
 
 export interface Project {
+  id?: string;
   title: string;
   description: string;
   domain: DomainId;
@@ -52,6 +88,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'project-game-prototype',
     title: 'Game prototype',
     description: 'A playable dungeon prototype for testing level layout and traversal.',
     domain: 'game',
@@ -60,9 +97,10 @@ export const projects: Project[] = [
       alt: 'Stone dungeon platforms and stairs around a glowing green objective',
     },
     placeholder: true,
-    relatedCard: { id: 'playground', label: 'Try the tile painter' },
+    relatedCard: { id: 'specialties', label: 'Explore specialities' },
   },
   {
+    id: 'project-backend-case-study',
     title: 'Backend case study',
     description: 'A sample API case study covering service design and performance.',
     domain: 'backend',
@@ -74,6 +112,7 @@ export const projects: Project[] = [
     relatedCard: { id: 'stack', label: 'Explore the tech stack' },
   },
   {
+    id: 'project-applied-ai-demo',
     title: 'Applied AI demo',
     description: 'A sample model-powered workflow with checks for output quality.',
     domain: 'ai',

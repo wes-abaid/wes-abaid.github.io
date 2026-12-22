@@ -1,0 +1,28 @@
+---
+import { ArrowUpRight, Compass } from '@lucide/astro';
+import { visibleCards } from '../../config/layout';
+import { profile, projects } from '../../data/portfolio';
+import DomainIcon from '../DomainIcon.astro';
+
+const showProjects = visibleCards.some(({ id }) => id === 'projects');
+const ProjectLink = showProjects ? 'a' : 'div';
+---
+
+<h2 id="specialties-title" class="card-heading"><Compass size={20} aria-hidden="true" /> Specialities</h2>
+<ul class="specialty-list">
+  {profile.specialties.map(({ id, title, description, domain, projectId }) => {
+    const target = projects.some((project) => project.id === projectId) ? projectId : 'projects';
+    return (
+      <li>
+        <ProjectLink id={id} class="specialty-link" href={showProjects ? `#${target}` : undefined}>
+          <span class:list={['icon-tile', `domain-${domain}`]}><DomainIcon domain={domain} /></span>
+          <div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+          {showProjects && <ArrowUpRight class="specialty-arrow" size={17} aria-hidden="true" />}
+        </ProjectLink>
+      </li>
+    );
+  })}
+</ul>

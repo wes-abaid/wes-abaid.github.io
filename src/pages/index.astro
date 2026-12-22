@@ -8,9 +8,9 @@ import ContactCard from '../components/cards/ContactCard.astro';
 import DomainCard from '../components/cards/DomainCard.astro';
 import ExperienceCard from '../components/cards/ExperienceCard.astro';
 import IntroCard from '../components/cards/IntroCard.astro';
-import PlaygroundCard from '../components/cards/PlaygroundCard.astro';
 import ProjectsCard from '../components/cards/ProjectsCard.astro';
 import ResumeCard from '../components/cards/ResumeCard.astro';
+import SpecialtiesCard from '../components/cards/SpecialtiesCard.astro';
 import StackCard from '../components/cards/StackCard.astro';
 
 const showIntro = visibleCards.some((card) => card.id === 'overview');
@@ -21,7 +21,7 @@ const standardCards = {
   stack: StackCard,
   benefits: BenefitsCard,
   experience: ExperienceCard,
-  playground: PlaygroundCard,
+  specialties: SpecialtiesCard,
   resume: ResumeCard,
   contact: ContactCard,
 };

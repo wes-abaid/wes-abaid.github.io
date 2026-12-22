@@ -11,11 +11,11 @@ const visibleCardIds = new Set(visibleCards.map(({ id }) => id));
 {projects.length > 0 ? (
   <div class="project-scroll" role="region" aria-label="Project list" tabindex="0">
     <ul class="project-list">
-      {projects.map(({ title, description, domain, image, tags, url, placeholder, relatedCard }) => {
+      {projects.map(({ id, title, description, domain, image, tags, url, placeholder, relatedCard }) => {
         const relatedId = relatedCard?.id ?? domain;
         const href = url ?? (placeholder && visibleCardIds.has(relatedId) ? `#${relatedId}` : undefined);
         return (
-          <li class="project-item">
+          <li class="project-item" id={id} tabindex={id ? -1 : undefined}>
             {image && <img class="project-image" src={image.src} alt={image.alt} width="600" height="400" loading="lazy" decoding="async" />}
             <div class="project-copy">
               <div class="project-heading">
