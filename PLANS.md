@@ -23,6 +23,7 @@
 - [x] Use smaller About me role buttons and matching title case in Specialities.
 - [x] Update the About me description with the software industry summary.
 - [x] Increase the gap between the Overview name and profile links.
+- [x] Replace the Overview placeholder with the profile portrait.
 - [x] Arrange the About me role buttons horizontally with wrapping on narrow screens.
 
 ## Verification

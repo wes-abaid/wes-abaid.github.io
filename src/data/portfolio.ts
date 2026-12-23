@@ -38,7 +38,7 @@ export const profile = {
   ] satisfies Specialty[],
   about: 'With 10 years of experience in software industry, I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.',
   bio: null as string | null,
-  avatar: '/portfolio-art.webp',
+  avatar: '/wes-abaid-portrait.webp',
   email: 'waseeq.but@gmail.com' as string | null,
   resume: {
     url: '/documents/Resume_Senior_Game_Developer_Updated_26_10_2024.pdf',
