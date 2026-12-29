@@ -27,6 +27,7 @@
 - [x] Arrange the About me role buttons horizontally with wrapping on narrow screens.
 - [x] Extend Professional Journey and Featured projects into the space freed by Resume and Get in touch.
 - [x] Add a Contact link to the navigation that opens the same Gmail composer as Overview.
+- [x] Hide the Overview Resume button behind a site setting.
 
 ## Verification
 

@@ -7,6 +7,7 @@ export const site = {
   locale: 'en',
   ogLocale: 'en_US',
   socialImage: '/portfolio-art.webp',
+  showOverviewResume: false,
   navigation: [
     { label: 'Overview', target: 'overview' },
     { label: 'Work', target: 'projects' },

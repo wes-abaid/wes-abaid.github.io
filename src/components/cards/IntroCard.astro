@@ -15,6 +15,7 @@ const links = [
   { label: 'GitHub', url: profile.socials.find(({ icon }) => icon === 'github')?.url, iconPath: siGithub.path, openInNewTab: true },
   {
     label: 'Resume',
+    visible: site.showOverviewResume,
     url: profile.resume?.url ?? resumeSection,
     download: profile.resume ? (profile.resume.filename ?? true) : undefined,
   },
@@ -39,7 +40,7 @@ const links = [
 )}
 <h1 id="overview-title">{site.name}</h1>
 <ul class="overview-links flex flex-wrap justify-center gap-1.5" aria-label="Profile links">
-  {links.map(({ label, url, iconPath, download, openInNewTab }) => {
+  {links.filter(({ visible }) => visible !== false).map(({ label, url, iconPath, download, openInNewTab }) => {
     const Control = url ? 'a' : 'button';
     const opensNewTab = url && openInNewTab;
     return (
