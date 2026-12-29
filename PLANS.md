@@ -25,6 +25,8 @@
 - [x] Increase the gap between the Overview name and profile links.
 - [x] Replace the Overview placeholder with the profile portrait.
 - [x] Arrange the About me role buttons horizontally with wrapping on narrow screens.
+- [x] Extend Professional Journey and Featured projects into the space freed by Resume and Get in touch.
+- [x] Add a Contact link to the navigation that opens the same Gmail composer as Overview.
 
 ## Verification
 
@@ -35,7 +37,9 @@
 
 ## Before the first release
 
-- [ ] Replace placeholder content with real projects and professional experience.
+- [x] Replace the Professional Journey sample entries with real work history.
+- [x] Remove employment dates from the Professional Journey card.
+- [ ] Replace placeholder projects with real projects.
 - [ ] Review content and enable GitHub Pages with GitHub Actions after approval.
 - [ ] Deploy with approval and verify the published site.
 

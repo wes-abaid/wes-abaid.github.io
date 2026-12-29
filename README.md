@@ -6,7 +6,7 @@ The site uses a responsive Bento Grid to organize projects, technical skills, wo
 
 ## Development status
 
-The portfolio foundation is implemented. The dark default and light theme, navigation, and cards work locally. Projects and experience are awaiting real content. The resume is available as a PDF download. The [GitHub Pages](https://wes-abaid.github.io) deployment workflow is ready for its first authorized run.
+The portfolio foundation is implemented. The dark default and light theme, navigation, and cards work locally. Professional Journey lists real work history. Projects are awaiting real content. The resume is available as a PDF download. The [GitHub Pages](https://wes-abaid.github.io) deployment workflow is ready for its first authorized run.
 
 ## Local development
 
@@ -32,13 +32,13 @@ npm run preview
 | Technology names and logos | [`src/data/technologies.ts`](src/data/technologies.ts) |
 | Illustration, favicon, resume PDF, and future static assets | [`public/`](public/) |
 
-The grid uses one column below 640 px and 12 tracks at the tablet and desktop breakpoints. Reorder cards in the layout array to change reading and tab order. Set `visible: false` to hide a card. Use `columns`, `rows`, `column`, `row`, and `minHeight` per viewport to tune placement. Keep positions aligned with the configured track count and reading order. Featured projects spans three rows on desktop and Professional Journey spans two. Tech stack spans two rows on tablet and desktop, with four skills per row. The Game Development, Backend Development, and AI Engineering cards can be enabled through the layout configuration.
+The grid uses one column below 640 px and 12 tracks at the tablet and desktop breakpoints. Reorder cards in the layout array to change reading and tab order. Set `visible: false` to hide a card. Use `columns`, `rows`, `column`, `row`, and `minHeight` per viewport to tune placement. Keep positions aligned with the configured track count and reading order. Featured projects and Professional Journey share the same height on tablet. On desktop, Featured projects spans four rows and Professional Journey spans three. Tech stack shows four skills per row and spans two rows on desktop. The Resume and Get in touch cards are disabled. The Game Development, Backend Development, and AI Engineering cards can be enabled through the layout configuration.
 
-Set `profile.specialties` to change the role links in About me and the cards in Specialities. Each specialty's `projectId` links to the corresponding Featured projects entry. Set `profile.avatar` to change the circular image in Overview. The current portrait is stored in `public/wes-abaid-portrait.webp`. Set `profile.linkedin` and the GitHub entry in `profile.socials` to update the Overview links. Set `profile.email` to update the Overview Gmail shortcut and the email link in Get in touch. The Gmail shortcut opens a preaddressed draft in a new tab. To replace the resume, put the new PDF in `public/documents/` and update `profile.resume.url` to its `/documents/` path. Set `profile.resume.filename` to the name visitors should see when they download it. Both Resume buttons use these settings.
+Set `profile.specialties` to change the role links in About me and the cards in Specialities. Each specialty's `projectId` links to the corresponding Featured projects entry. Set `profile.avatar` to change the circular image in Overview. The current portrait is stored in `public/wes-abaid-portrait.webp`. Set `profile.linkedin` and the GitHub entry in `profile.socials` to update the Overview links. Set `profile.email` to update the Contact link in the navigation and the Gmail shortcut in Overview. Both open a preaddressed Gmail draft in a new tab. To replace the resume, put the new PDF in `public/documents/` and update `profile.resume.url` to its `/documents/` path. Set `profile.resume.filename` to the name visitors should see when they download it. The Overview Resume shortcut uses these settings.
 
 To replace a Featured projects placeholder, edit its title, description, image, and URL in `src/data/portfolio.ts`, then remove its `placeholder` flag. Store project images in `public/projects/` and use a `/projects/` path. Placeholder links open related portfolio sections.
 
-Replace the sample Professional Journey entries in the `experience` array in `src/data/portfolio.ts`. List the newest role first.
+Edit the `experience` array in `src/data/portfolio.ts` to update Professional Journey. List the newest role first. The card displays each role, company, and any optional description.
 
 Edit `src/data/technologies.ts` to change Tech stack. Extra logos are stored in `public/technologies/`. [C# from Devicon](https://github.com/devicons/devicon/blob/master/icons/csharp/csharp-original.svg), [Phaser brand assets](https://phaser.io/download/logo), [libGDX brand assets](https://libgdx.com/brand/), and [Codex app icon](https://a.storyblok.com/f/310467/816x816/de8be483d3/codex-app.png).
 

@@ -50,6 +50,10 @@ export const profile = {
   ] as { label: string; url: string; icon?: 'github' }[],
 };
 
+export const gmailComposeUrl = profile.email
+  ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`
+  : null;
+
 interface Domain {
   title: string;
   description: string;
@@ -139,11 +143,31 @@ export interface Experience {
 }
 
 export const experience: Experience[] = [
-  { role: 'Software Engineer', organization: 'Sample Company A', period: '2024–Present' },
-  { role: 'Software Engineer', organization: 'Sample Company B', period: '2022–2024' },
-  { role: 'Software Engineer', organization: 'Sample Company C', period: '2020–2022' },
-  { role: 'Software Engineer', organization: 'Sample Company D', period: '2018–2020' },
-  { role: 'Software Engineer', organization: 'Sample Company E', period: '2016–2018' },
+  {
+    role: 'Lead Software Engineer – Agentic AI, Games & Backend',
+    organization: 'Tintash',
+    period: '08/2022 - Present',
+  },
+  {
+    role: 'Senior Software Engineer - Games',
+    organization: 'FRAG Games',
+    period: '01/2022 - 07/2022',
+  },
+  {
+    role: 'Senior Software Developer - Games & Apps',
+    organization: 'Aurelian Origins',
+    period: '07/2019 - 12/2021',
+  },
+  {
+    role: 'Unity Game Programmer',
+    organization: 'Fun1st Inc.',
+    period: '01/2019 - 06/2019',
+  },
+  {
+    role: 'Unity Game Developer',
+    organization: 'Cipher Coders',
+    period: '10/2017 - 09/2018',
+  },
 ];
 
 export const playground = {

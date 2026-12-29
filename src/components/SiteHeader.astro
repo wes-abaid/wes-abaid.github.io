@@ -1,9 +1,17 @@
 ---
 import { site } from '../config/site';
 import { visibleCards } from '../config/layout';
+import { gmailComposeUrl } from '../data/portfolio';
 import ThemeSwitch from './ThemeSwitch.astro';
 
-const links = site.navigation.filter(({ target }) => visibleCards.some((card) => card.id === target));
+const links = site.navigation.map((link) => {
+  if ('target' in link) {
+    const href = visibleCards.some(({ id }) => id === link.target) ? `#${link.target}` : null;
+    return { label: link.label, href, opensNewTab: false };
+  }
+
+  return { label: link.label, href: gmailComposeUrl, opensNewTab: true };
+});
 ---
 
 <header class="site-header site-width">
@@ -13,7 +21,16 @@ const links = site.navigation.filter(({ target }) => visibleCards.some((card) =>
   </a>
   <nav aria-label="Main navigation">
     <ul class="nav-list flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-7">
-      {links.map(({ label, target }) => <li><a href={`#${target}`}>{label}</a></li>)}
+      {links.map(({ label, href, opensNewTab }) => href && (
+        <li>
+          <a
+            href={href}
+            target={opensNewTab ? '_blank' : undefined}
+            rel={opensNewTab ? 'noopener noreferrer' : undefined}
+            aria-label={opensNewTab ? `${label} via Gmail (opens in a new tab)` : undefined}
+          >{label}</a>
+        </li>
+      ))}
     </ul>
   </nav>
   <ThemeSwitch />

@@ -6,11 +6,10 @@ import { experience } from '../../data/portfolio';
 {experience.length ? (
   <div class="experience-scroll" role="region" aria-label="Work history timeline" tabindex="0">
     <ol class="experience-list">
-      {experience.map(({ role, organization, period, description }) => (
+      {experience.map(({ role, organization, description }) => (
         <li>
           <h3>{role}</h3>
           <p class="experience-company">{organization}</p>
-          <p class="experience-period">{period}</p>
           {description && <p>{description}</p>}
         </li>
       ))}

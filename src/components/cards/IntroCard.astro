@@ -3,7 +3,7 @@ import { FileText } from '@lucide/astro';
 import { siGithub, siGmail } from 'simple-icons';
 import { visibleCards } from '../../config/layout';
 import { site } from '../../config/site';
-import { profile } from '../../data/portfolio';
+import { gmailComposeUrl, profile } from '../../data/portfolio';
 import BrandIcon from '../BrandIcon.astro';
 
 // LinkedIn icon from Simple Icons (CC0): https://iconhoard.com/icons/simple-icons/linkedin
@@ -21,10 +21,10 @@ const links = [
 ];
 ---
 
-{profile.email && (
+{gmailComposeUrl && (
   <a
     class="overview-email"
-    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`}
+    href={gmailComposeUrl}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Compose an email in Gmail (opens in a new tab)"
