@@ -44,7 +44,12 @@
 
 - [x] Replace the Professional Journey sample entries with real work history.
 - [x] Remove employment dates from the Professional Journey card.
-- [ ] Replace placeholder projects with real projects.
+- [x] Add complete Featured projects previews and accessible detail dialogs with YouTube players.
+- [x] Replace the first Featured projects sample with Attack of the Earthlings and a Steam link.
+- [x] Add Gamerize English Learning App to Featured projects with a Google Play link.
+- [x] Add Freedom Strike to Featured projects with an App Store link.
+- [x] Shorten the Featured projects summaries for Attack of the Earthlings, Gamerize, and Freedom Strike.
+- [ ] Replace the remaining sample projects, videos, and placeholder artwork with real project content.
 - [ ] Review content and enable GitHub Pages with GitHub Actions after approval.
 - [ ] Deploy with approval and verify the published site.
 

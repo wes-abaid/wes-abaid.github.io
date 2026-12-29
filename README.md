@@ -6,7 +6,7 @@ The site uses a responsive Bento Grid to organize projects, technical skills, wo
 
 ## Development status
 
-The portfolio foundation is implemented. The dark default and light theme, navigation, and cards work locally. Professional Journey lists real work history. Projects are awaiting real content. The Overview Resume button is currently hidden. The [GitHub Pages](https://wes-abaid.github.io) deployment workflow is ready for its first authorized run.
+The portfolio foundation is implemented. The dark default and light theme, navigation, and cards work locally. Professional Journey lists real work history. Featured projects includes Attack of the Earthlings, Gamerize English Learning App, Freedom Strike, and two sample entries. The Overview Resume button is currently hidden. The [GitHub Pages](https://wes-abaid.github.io) deployment workflow is ready for its first authorized run.
 
 ## Local development
 
@@ -36,7 +36,7 @@ The grid uses one column below 640 px and 12 tracks at the tablet and desktop br
 
 Set `profile.specialties` to change the role links in About me and the cards in Specialities. Each specialty's `projectId` links to the corresponding Featured projects entry. Set `profile.avatar` to change the circular image in Overview. The current portrait is stored in `public/wes-abaid-portrait.webp`. Set `profile.linkedin` to update the LinkedIn link in Overview. Contact in the navigation and Overview opens the same dialog. Set `profile.email` to update the recipient for its Gmail option. Set `profile.whatsappNumber` to an international number with its country code to update the WhatsApp chat link in the dialog. Set `profile.discordUrl` to enable the Discord option. Configured contact links open in a new tab. To replace the resume, put the new PDF in `public/documents/` and update `profile.resume.url` to its `/documents/` path. Set `profile.resume.filename` to the name visitors should see when they download it. Set `site.showOverviewResume` to `true` in `src/config/site.ts` to show the Overview Resume button.
 
-To replace a Featured projects placeholder, edit its title, description, image, and URL in `src/data/portfolio.ts`, then remove its `placeholder` flag. Store project images in `public/projects/` and use a `/projects/` path. Placeholder links open related portfolio sections.
+Edit the `projects` array in `src/data/portfolio.ts` to update Featured projects. Each entry needs a unique `id`, a `title`, an `image` with alternative text, at least one tag, a short `description`, a `detailedDescription`, and a `link`. Separate paragraphs in `detailedDescription` with a blank line. Add optional `technologies`, `platforms`, or a `youtubeId` for a video that allows embedding. Store images in `public/projects/` and use a `/projects/` path. Set `image.placeholder` for temporary artwork and `placeholder` for a sample entry. Use `link.url` for a project website or `link.card` and `link.label` for a related portfolio section. The sample entries use [Google Developers' sample YouTube video](https://developers.google.com/youtube/player_parameters) to demonstrate playback.
 
 Edit the `experience` array in `src/data/portfolio.ts` to update Professional Journey. List the newest role first. The card displays each role, company, and any optional description.
 

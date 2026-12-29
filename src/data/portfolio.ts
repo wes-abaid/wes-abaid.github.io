@@ -25,7 +25,7 @@ export const profile = {
       title: 'Full Stack Game Development',
       description: 'Gameplay systems, tools, and playable prototypes.',
       domain: 'game',
-      projectId: 'project-game-prototype',
+      projectId: 'project-attack-of-the-earthlings',
     },
     {
       id: 'specialty-ai',
@@ -85,53 +85,114 @@ export const domains: Record<DomainId, Domain> = {
 };
 
 export interface Project {
-  id?: string;
+  id: string;
   title: string;
   description: string;
-  domain: DomainId;
-  image?: { src: string; alt: string };
-  tags?: string[];
-  url?: string;
+  detailedDescription: string;
+  image: { src: string; alt: string; placeholder?: boolean };
+  tags: [string, ...string[]];
+  link: { url: string; label?: string } | { card: CardId; label: string };
+  youtubeId?: string;
+  technologies?: string[];
+  platforms?: string[];
   placeholder?: boolean;
-  relatedCard?: { id: CardId; label: string };
 }
+
+// Google Developers uses this video to demonstrate its embeddable YouTube player.
+const sampleProjectVideoId = 'M7lc1UVf-VE';
 
 export const projects: Project[] = [
   {
-    id: 'project-game-prototype',
-    title: 'Game prototype',
-    description: 'A playable dungeon prototype for testing level layout and traversal.',
-    domain: 'game',
+    id: 'project-attack-of-the-earthlings',
+    title: 'Attack of the Earthlings',
+    description: 'A turn-based tactical strategy game featuring grid-based combat, enemy AI, stealth mechanics, and strategic unit management.',
+    detailedDescription: `Attack of the Earthlings is a cross-platform strategy game built using Unity and C#, featuring turn-based combat systems, AI-driven enemy behavior, tactical unit management, stealth mechanics, and grid-based navigation.
+
+The project involves gameplay systems, platform-specific integration, performance optimization, and cross-platform deployment for desktop and mobile devices.`,
     image: {
       src: '/projects/game-prototype.webp',
       alt: 'Stone dungeon platforms and stairs around a glowing green objective',
+      placeholder: true,
     },
-    placeholder: true,
-    relatedCard: { id: 'specialties', label: 'Explore specialities' },
+    tags: ['Android', 'PC'],
+    link: {
+      url: 'https://store.steampowered.com/app/621930/Attack_of_the_Earthlings/',
+      label: 'View on Steam',
+    },
+    technologies: ['Unity', 'C#', 'Visual Studio', 'Xcode'],
+    platforms: ['Steam', 'Android', 'iOS'],
+  },
+  {
+    id: 'project-gamerize',
+    title: 'Gamerize English Learning App',
+    description: 'A gamified English learning app featuring educational mini-games, RPG progression, character customization, and real-time multiplayer classrooms.',
+    detailedDescription: `Gamerize is a gamified English learning platform actively used in Japanese schools. The application features educational mini-games, interactive maps, character progression, avatar and pet upgrades, and monster combat systems.
+
+It integrates real-time multiplayer networking using Photon Fusion, enabling students to participate in collaborative monster battles hosted by teachers through a WebGL application.
+
+My responsibilities include end-to-end Unity development, Python/Django backend development, multiplayer integration, cross-platform deployment, and game asset creation using generative AI.`,
+    image: {
+      src: '/projects/game-prototype.webp',
+      alt: 'Stone dungeon platforms and stairs around a glowing green objective',
+      placeholder: true,
+    },
+    tags: ['Android', 'iOS'],
+    link: {
+      url: 'https://play.google.com/store/apps/details?id=app.gamerize.gamerize&hl=en',
+      label: 'View on Google Play',
+    },
+    technologies: ['Unity', 'C#', 'Python', 'Django', 'Photon Fusion', 'Visual Studio', 'Xcode', 'Speechace API'],
+    platforms: ['Android', 'iOS', 'WebGL'],
+  },
+  {
+    id: 'project-freedom-strike',
+    title: 'Freedom Strike - FPS Action Mobile Game',
+    description: 'A story-driven FPS featuring custom combat mechanics, enemy and companion AI, weapon customization, and cinematic storytelling.',
+    detailedDescription: `Freedom Strike is a story-driven FPS action game centered around survival, tactical combat, and rescue missions following a military invasion.
+
+The game features comprehensive first-person shooting mechanics, mobile controls, customizable weapon systems, and custom-built enemy and allied AI. It also incorporates narrative-driven cinematic sequences and high-quality 3D environments optimized for mobile performance.
+
+My responsibilities included gameplay programming, combat mechanics development, AI programming, cinematic direction, cutscene development using Unity Timeline and Cinemachine, and mobile performance optimization.`,
+    image: {
+      src: '/portfolio-art.webp',
+      alt: 'Abstract black and olive blocks with wireframe outlines',
+      placeholder: true,
+    },
+    tags: ['Android', 'iOS'],
+    link: {
+      url: 'https://apps.apple.com/us/app/freedom-strike-offline-games/id1670565823',
+      label: 'View on the App Store',
+    },
+    technologies: ['Unity', 'C#', 'Unity Timeline', 'Cinemachine', 'Visual Studio', 'Xcode'],
+    platforms: ['Android', 'iOS'],
   },
   {
     id: 'project-backend-case-study',
     title: 'Backend case study',
     description: 'A sample API case study covering service design and performance.',
-    domain: 'backend',
+    detailedDescription: 'This sample outlines how to design an API around a narrow set of operations. It covers defining request and response contracts, handling invalid input consistently, and using repeatable load tests to compare latency before and after a change.',
     image: {
       src: '/projects/backend-case-study.webp',
       alt: 'Three server racks connected by blue network cables',
     },
+    tags: ['Backend', 'API design', 'Performance'],
+    link: { card: 'stack', label: 'Explore the tech stack' },
+    youtubeId: sampleProjectVideoId,
     placeholder: true,
-    relatedCard: { id: 'stack', label: 'Explore the tech stack' },
   },
   {
     id: 'project-applied-ai-demo',
     title: 'Applied AI demo',
     description: 'A sample model-powered workflow with checks for output quality.',
-    domain: 'ai',
+    detailedDescription: 'This sample describes a workflow that sends a structured task to a model and validates the result before returning it. It illustrates how representative evaluation cases and clear failure handling can catch malformed or incomplete outputs.',
     image: {
       src: '/projects/applied-ai-demo.webp',
       alt: 'Layers of violet glass nodes connected in a neural network',
     },
+    tags: ['Applied AI', 'Model integration', 'Evaluation'],
+    link: { card: 'benefits', label: 'What I bring to your team' },
+    youtubeId: sampleProjectVideoId,
     placeholder: true,
-    relatedCard: { id: 'benefits', label: 'What I bring to your team' },
   },
 ];
 

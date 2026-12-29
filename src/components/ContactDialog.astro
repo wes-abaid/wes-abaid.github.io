@@ -22,7 +22,7 @@ const options = [
     <div class="mb-4 flex items-center justify-between gap-3">
       <h2 id="contact-dialog-title" class="text-lg font-bold">Contact</h2>
       <form method="dialog">
-        <button class="button button-secondary contact-close" type="submit" aria-label="Close contact options" autofocus>
+        <button class="button button-secondary dialog-close" type="submit" aria-label="Close contact options" autofocus>
           <X size={18} aria-hidden="true" />
         </button>
       </form>
@@ -54,32 +54,8 @@ const options = [
 )}
 
 <script>
+  import { connectDialog } from './dialog';
+
   const dialog = document.querySelector<HTMLDialogElement>('#contact-dialog');
-
-  if (dialog) {
-    let backdropPressed = false;
-
-    // The browser reports clicks on the backdrop and dialog padding on the same element.
-    const isBackdrop = (event: MouseEvent) => {
-      const { left, top, right, bottom } = dialog.getBoundingClientRect();
-      return event.target === dialog &&
-        (event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom);
-    };
-
-    dialog.addEventListener('pointerdown', (event) => {
-      backdropPressed = isBackdrop(event);
-    });
-
-    dialog.addEventListener('click', (event) => {
-      if (backdropPressed && isBackdrop(event)) dialog.close();
-      backdropPressed = false;
-    });
-
-    document.querySelectorAll<HTMLButtonElement>('[aria-controls="contact-dialog"]').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        trigger.focus({ preventScroll: true });
-        dialog.showModal();
-      });
-    });
-  }
+  if (dialog) connectDialog(dialog);
 </script>

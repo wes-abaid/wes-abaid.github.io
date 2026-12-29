@@ -1,39 +1,67 @@
 ---
-import { ArrowRight, FolderOpen } from '@lucide/astro';
+import { ArrowRight, ChevronRight, FolderOpen } from '@lucide/astro';
 import { visibleCards } from '../../config/layout';
-import { domains, projects } from '../../data/portfolio';
+import { projects } from '../../data/portfolio';
+import ProjectDialog from '../ProjectDialog.astro';
 
 const visibleCardIds = new Set(visibleCards.map(({ id }) => id));
+const entries = projects.map((project) => {
+  const { link, youtubeId } = project;
+  const watchUrl = youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : null;
+
+  if ('url' in link) {
+    return { project, href: link.url, linkLabel: link.label ?? 'Visit project', watchUrl };
+  }
+
+  if (visibleCardIds.has(link.card)) {
+    return { project, href: `#${link.card}`, linkLabel: link.label, watchUrl };
+  }
+
+  return { project, href: watchUrl, linkLabel: 'Watch sample video', watchUrl };
+});
 ---
 
 <h2 id="projects-title" class="card-heading"><FolderOpen size={20} aria-hidden="true" /> Featured projects</h2>
 
-{projects.length > 0 ? (
-  <div class="project-scroll" role="region" aria-label="Project list" tabindex="0">
-    <ul class="project-list">
-      {projects.map(({ id, title, description, domain, image, tags, url, placeholder, relatedCard }) => {
-        const relatedId = relatedCard?.id ?? domain;
-        const href = url ?? (placeholder && visibleCardIds.has(relatedId) ? `#${relatedId}` : undefined);
-        return (
-          <li class="project-item" id={id} tabindex={id ? -1 : undefined}>
-            {image && <img class="project-image" src={image.src} alt={image.alt} width="600" height="400" loading="lazy" decoding="async" />}
+{entries.length > 0 ? (
+  <>
+    <div class="project-scroll" role="region" aria-label="Project list" tabindex="0">
+      <ul class="project-list">
+        {entries.map(({ project, href, linkLabel }) => (
+          <li class="project-item" id={project.id} tabindex="-1">
+            <img class="project-image" src={project.image.src} alt={project.image.alt} width="600" height="400" loading="lazy" decoding="async" />
             <div class="project-copy">
               <div class="project-heading">
-                <h3>{title}</h3>
-                {placeholder && <span class="placeholder">Placeholder</span>}
+                <h3>
+                  <button
+                    class="project-details-trigger"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls={`${project.id}-dialog`}
+                  >
+                    {project.title}
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                </h3>
+                {(project.placeholder || project.image.placeholder) && (
+                  <span class="placeholder">{project.placeholder ? 'Placeholder' : 'Placeholder image'}</span>
+                )}
               </div>
-              <p>{description}</p>
-              {Boolean(tags?.length) && <ul class="tag-list">{tags?.map((tag) => <li>{tag}</li>)}</ul>}
+              <p>{project.description}</p>
+              <ul class="tag-list" aria-label="Project tags">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
               {href && (
-                <a href={href} class="project-link" aria-label={url ? `View project ${title}` : undefined}>
-                  {url ? 'View project' : (relatedCard?.label ?? domains[domain].title)}
+                <a href={href} class="project-link" aria-label={`${linkLabel}: ${project.title}`}>
+                  {linkLabel}
                   <ArrowRight size={15} aria-hidden="true" />
                 </a>
               )}
             </div>
           </li>
-        );
-      })}
-    </ul>
-  </div>
+        ))}
+      </ul>
+    </div>
+    {entries.map(({ project, href, linkLabel, watchUrl }) => (
+      <ProjectDialog project={project} href={href} linkLabel={linkLabel} watchUrl={watchUrl} />
+    ))}
+  </>
 ) : <p class="placeholder">Project details pending</p>}

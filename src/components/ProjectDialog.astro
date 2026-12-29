@@ -1,0 +1,105 @@
+---
+import { ArrowRight, X } from '@lucide/astro';
+import type { Project } from '../data/portfolio';
+
+interface Props {
+  project: Project;
+  href: string | null;
+  linkLabel: string;
+  watchUrl: string | null;
+}
+
+const { project, href, linkLabel, watchUrl } = Astro.props;
+const titleId = `${project.id}-dialog-title`;
+const videoLabel = project.placeholder ? 'Sample YouTube video' : 'Project video';
+---
+
+<dialog id={`${project.id}-dialog`} class="project-dialog" aria-labelledby={titleId} data-project-dialog>
+  <header class="project-dialog-header flex items-center justify-between gap-4">
+    <div>
+      <h2 id={titleId} class="project-dialog-title">{project.title}</h2>
+      {(project.placeholder || project.image.placeholder) && (
+        <span class="placeholder">{project.placeholder ? 'Placeholder' : 'Placeholder image'}</span>
+      )}
+    </div>
+    <form method="dialog" class="shrink-0">
+      <button class="button button-secondary dialog-close" type="submit" aria-label="Close project details" autofocus>
+        <X size={18} aria-hidden="true" />
+      </button>
+    </form>
+  </header>
+
+  <div class="project-dialog-content grid gap-5">
+    <div class="project-dialog-summary grid items-start gap-4">
+      <img class="project-dialog-image" src={project.image.src} alt={project.image.alt} width="600" height="400" loading="lazy" decoding="async" />
+      <div>
+        <p>{project.description}</p>
+        <ul class="tag-list" aria-label="Project tags">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+        {href && (
+          <a class="button button-secondary mt-3" href={href} data-project-link>
+            {linkLabel}
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </div>
+
+    <section class="space-y-2">
+      <h3>Project details</h3>
+      {project.detailedDescription.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
+    {project.technologies?.length ? (
+      <section>
+        <h3>Technologies</h3>
+        <p>{project.technologies.join(', ')}</p>
+      </section>
+    ) : null}
+
+    {project.platforms?.length ? (
+      <section>
+        <h3>Platforms</h3>
+        <p>{project.platforms.join(', ')}</p>
+      </section>
+    ) : null}
+
+    {watchUrl && (
+      <section>
+        <h3>{videoLabel}</h3>
+        <iframe
+          class="project-video"
+          data-src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}?playsinline=1`}
+          title={`${videoLabel}: ${project.title}`}
+          width="640"
+          height="360"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+        <a class="project-link" href={watchUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube <ArrowRight size={15} aria-hidden="true" /></a>
+      </section>
+    )}
+  </div>
+</dialog>
+
+<script>
+  import { connectDialog } from './dialog';
+
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-project-dialog]')) {
+    const player = dialog.querySelector<HTMLIFrameElement>('iframe[data-src]');
+    const videoUrl = player?.dataset.src;
+    connectDialog(dialog, () => {
+      dialog.scrollTop = 0;
+      if (player && videoUrl) player.src = videoUrl;
+    });
+
+    if (player) {
+      dialog.addEventListener('close', () => {
+        if (!dialog.open) player.removeAttribute('src');
+      });
+    }
+
+    dialog.querySelector('a[data-project-link][href^="#"]')?.addEventListener('click', () => dialog.close());
+  }
+</script>
