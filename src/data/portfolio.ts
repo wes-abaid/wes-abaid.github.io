@@ -41,6 +41,7 @@ export const profile = {
   avatar: '/wes-abaid-portrait.webp',
   email: 'waseeq.but@gmail.com' as string | null,
   whatsappNumber: '+923338494199' as string | null,
+  discordUrl: null as string | null,
   resume: {
     url: '/documents/Resume_Senior_Game_Developer_Updated_26_10_2024.pdf',
     filename: 'Wes-Abaid-Resume.pdf',
@@ -57,7 +58,7 @@ export const gmailComposeUrl = profile.email
 
 const whatsappNumber = profile.whatsappNumber?.replace(/\D/g, '');
 export const whatsappChatUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : null;
-export const hasContactOptions = Boolean(gmailComposeUrl || whatsappChatUrl);
+export const hasContactOptions = Boolean(gmailComposeUrl || whatsappChatUrl || profile.discordUrl);
 
 interface Domain {
   title: string;

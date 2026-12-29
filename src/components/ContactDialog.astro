@@ -1,16 +1,23 @@
 ---
 import { X } from '@lucide/astro';
-import { siGmail, siWhatsapp } from 'simple-icons';
-import { gmailComposeUrl, whatsappChatUrl } from '../data/portfolio';
+import { siDiscord, siGmail, siWhatsapp } from 'simple-icons';
+import { gmailComposeUrl, hasContactOptions, profile, whatsappChatUrl } from '../data/portfolio';
 import BrandIcon from './BrandIcon.astro';
 
 const options = [
   { label: 'Gmail', href: gmailComposeUrl, icon: siGmail, color: 'var(--logo-gmail)' },
   { label: 'WhatsApp', href: whatsappChatUrl, icon: siWhatsapp, color: 'var(--logo-whatsapp)' },
-].filter(({ href }) => href);
+  {
+    label: 'Discord',
+    href: profile.discordUrl,
+    icon: siDiscord,
+    color: 'var(--logo-discord)',
+    showWhenUnavailable: true,
+  },
+].filter(({ href, showWhenUnavailable }) => href || showWhenUnavailable);
 ---
 
-{options.length > 0 && (
+{hasContactOptions && (
   <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-dialog-title">
     <div class="mb-4 flex items-center justify-between gap-3">
       <h2 id="contact-dialog-title" class="text-lg font-bold">Contact</h2>
@@ -20,22 +27,28 @@ const options = [
         </button>
       </form>
     </div>
-    <div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
-      {options.map(({ label, href, icon, color }) => (
-        <div class="grid justify-items-center gap-2">
-          <a
-            class="button button-secondary contact-option"
-            style={{ color }}
-            href={href ?? undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${label} (opens in a new tab)`}
-          >
-            <BrandIcon path={icon.path} size={24} />
-          </a>
-          <span class="text-sm font-semibold" aria-hidden="true">{label}</span>
-        </div>
-      ))}
+    <div class="flex flex-wrap justify-center gap-x-5 gap-y-4 sm:gap-x-8">
+      {options.map(({ label, href, icon, color }) => {
+        const Control = href ? 'a' : 'button';
+
+        return (
+          <div class="grid justify-items-center gap-2">
+            <Control
+              class="button button-secondary contact-option"
+              style={{ color }}
+              href={href ?? undefined}
+              target={href ? '_blank' : undefined}
+              rel={href ? 'noopener noreferrer' : undefined}
+              type={href ? undefined : 'button'}
+              disabled={href ? undefined : true}
+              aria-label={href ? `${label} (opens in a new tab)` : `${label} (unavailable)`}
+            >
+              <BrandIcon path={icon.path} size={24} />
+            </Control>
+            <span class="text-sm font-semibold" aria-hidden="true">{label}</span>
+          </div>
+        );
+      })}
     </div>
   </dialog>
 )}

@@ -30,6 +30,7 @@
 - [x] Open a Contact dialog with Gmail and WhatsApp shortcuts from the navigation.
 - [x] Replace the Overview GitHub and Gmail buttons with Contact and use circular icons in the shared dialog.
 - [x] Lighten the Contact dialog backdrop and close the dialog when clicking outside it.
+- [x] Show a disabled Discord option in the Contact dialog until its link is configured.
 - [x] Hide the Overview Resume button behind a site setting.
 
 ## Verification
