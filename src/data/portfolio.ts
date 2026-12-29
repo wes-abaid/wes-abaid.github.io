@@ -40,6 +40,7 @@ export const profile = {
   bio: null as string | null,
   avatar: '/wes-abaid-portrait.webp',
   email: 'waseeq.but@gmail.com' as string | null,
+  whatsappNumber: '+923338494199' as string | null,
   resume: {
     url: '/documents/Resume_Senior_Game_Developer_Updated_26_10_2024.pdf',
     filename: 'Wes-Abaid-Resume.pdf',
@@ -53,6 +54,10 @@ export const profile = {
 export const gmailComposeUrl = profile.email
   ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`
   : null;
+
+const whatsappNumber = profile.whatsappNumber?.replace(/\D/g, '');
+export const whatsappChatUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : null;
+export const hasContactOptions = Boolean(gmailComposeUrl || whatsappChatUrl);
 
 interface Domain {
   title: string;

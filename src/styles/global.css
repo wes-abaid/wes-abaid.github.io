@@ -44,6 +44,7 @@
   --logo-claude: #e39a7c;
   --logo-qwen: #b7a5ff;
   --logo-gmail: #ff8b81;
+  --logo-whatsapp: #25d366;
   --benefit-fall: #83b492;
   color-scheme: dark;
 }
@@ -79,6 +80,7 @@
   --logo-claude: #9a4f37;
   --logo-qwen: #5a46b9;
   --logo-gmail: #b52f25;
+  --logo-whatsapp: #10763e;
   --benefit-fall: #4c6d54;
   color-scheme: light;
 }
@@ -162,14 +164,29 @@ button[hidden] { display: none; }
   font-weight: 600;
 }
 
-.nav-list a {
+.nav-list > li > :is(a, button) {
   display: inline-flex;
   align-items: center;
   min-height: 2rem;
   transition: color var(--transition-time) ease;
 }
 
-.nav-list a:hover, .text-link:hover { color: var(--accent); }
+.nav-list > li > :is(a, button):hover, .text-link:hover { color: var(--accent); }
+
+.contact-dialog {
+  inset: 0;
+  width: min(calc(100% - 2rem), 22rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--card-shadow);
+}
+
+.contact-dialog::backdrop { background: rgb(0 0 0 / 87.36%); }
 
 .theme-switch {
   grid-row: 1;
@@ -228,22 +245,6 @@ button[hidden] { display: none; }
   text-align: center;
 }
 
-.overview-email {
-  position: absolute;
-  inset-block-start: var(--card-padding);
-  inset-inline-end: var(--card-padding);
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface-raised);
-  color: var(--logo-gmail);
-  transition: border-color var(--transition-time) ease;
-}
-.overview-email:hover { border-color: var(--logo-gmail); }
-
 .overview-avatar {
   display: grid;
   flex: none;
@@ -288,6 +289,10 @@ button[hidden] { display: none; }
 .button-secondary { border-color: var(--line); background: var(--surface-raised); color: var(--text); }
 .button-secondary:hover { border-color: var(--line-hover); }
 .button svg { flex: none; }
+
+.contact-close, .contact-option { padding: 0; border-radius: 50%; }
+.contact-close { width: 2.75rem; height: 2.75rem; }
+.contact-option { width: 3.5rem; height: 3.5rem; }
 
 .about-mark {
   display: grid;

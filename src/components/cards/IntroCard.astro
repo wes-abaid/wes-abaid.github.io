@@ -1,9 +1,8 @@
 ---
-import { FileText } from '@lucide/astro';
-import { siGithub, siGmail } from 'simple-icons';
+import { FileText, MessageCircle } from '@lucide/astro';
 import { visibleCards } from '../../config/layout';
 import { site } from '../../config/site';
-import { gmailComposeUrl, profile } from '../../data/portfolio';
+import { hasContactOptions, profile } from '../../data/portfolio';
 import BrandIcon from '../BrandIcon.astro';
 
 // LinkedIn icon from Simple Icons (CC0): https://iconhoard.com/icons/simple-icons/linkedin
@@ -12,7 +11,7 @@ const linkedInPath = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 const resumeSection = visibleCards.some(({ id }) => id === 'resume') ? '#resume' : null;
 const links = [
   { label: 'LinkedIn', url: profile.linkedin, iconPath: linkedInPath, openInNewTab: true },
-  { label: 'GitHub', url: profile.socials.find(({ icon }) => icon === 'github')?.url, iconPath: siGithub.path, openInNewTab: true },
+  { label: 'Contact', visible: hasContactOptions, opensDialog: true },
   {
     label: 'Resume',
     visible: site.showOverviewResume,
@@ -22,17 +21,6 @@ const links = [
 ];
 ---
 
-{gmailComposeUrl && (
-  <a
-    class="overview-email"
-    href={gmailComposeUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Compose an email in Gmail (opens in a new tab)"
-  >
-    <BrandIcon path={siGmail.path} size={20} />
-  </a>
-)}
 {profile.avatar ? (
   <img class="overview-avatar" src={profile.avatar} width="80" height="80" alt="" decoding="async" />
 ) : (
@@ -40,7 +28,16 @@ const links = [
 )}
 <h1 id="overview-title">{site.name}</h1>
 <ul class="overview-links flex flex-wrap justify-center gap-1.5" aria-label="Profile links">
-  {links.filter(({ visible }) => visible !== false).map(({ label, url, iconPath, download, openInNewTab }) => {
+  {links.filter(({ visible }) => visible !== false).map(({ label, url, iconPath, download, openInNewTab, opensDialog }) => {
+    if (opensDialog) return (
+      <li>
+        <button class="button button-secondary" type="button" aria-haspopup="dialog" aria-controls="contact-dialog">
+          <MessageCircle size={15} aria-hidden="true" />
+          {label}
+        </button>
+      </li>
+    );
+
     const Control = url ? 'a' : 'button';
     const opensNewTab = url && openInNewTab;
     return (

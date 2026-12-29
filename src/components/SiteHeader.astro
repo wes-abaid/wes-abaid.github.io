@@ -1,17 +1,9 @@
 ---
 import { site } from '../config/site';
 import { visibleCards } from '../config/layout';
-import { gmailComposeUrl } from '../data/portfolio';
+import { hasContactOptions } from '../data/portfolio';
+import ContactDialog from './ContactDialog.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
-
-const links = site.navigation.map((link) => {
-  if ('target' in link) {
-    const href = visibleCards.some(({ id }) => id === link.target) ? `#${link.target}` : null;
-    return { label: link.label, href, opensNewTab: false };
-  }
-
-  return { label: link.label, href: gmailComposeUrl, opensNewTab: true };
-});
 ---
 
 <header class="site-header site-width">
@@ -21,17 +13,17 @@ const links = site.navigation.map((link) => {
   </a>
   <nav aria-label="Main navigation">
     <ul class="nav-list flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-7">
-      {links.map(({ label, href, opensNewTab }) => href && (
-        <li>
-          <a
-            href={href}
-            target={opensNewTab ? '_blank' : undefined}
-            rel={opensNewTab ? 'noopener noreferrer' : undefined}
-            aria-label={opensNewTab ? `${label} via Gmail (opens in a new tab)` : undefined}
-          >{label}</a>
-        </li>
-      ))}
+      {site.navigation.map((link) => {
+        if ('action' in link) return hasContactOptions && (
+          <li><button type="button" aria-haspopup="dialog" aria-controls="contact-dialog">{link.label}</button></li>
+        );
+
+        return visibleCards.some(({ id }) => id === link.target) && (
+          <li><a href={`#${link.target}`}>{link.label}</a></li>
+        );
+      })}
     </ul>
   </nav>
   <ThemeSwitch />
 </header>
+<ContactDialog />

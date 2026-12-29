@@ -12,6 +12,6 @@ export const site = {
     { label: 'Overview', target: 'overview' },
     { label: 'Work', target: 'projects' },
     { label: 'About', target: 'about' },
-    { label: 'Contact', action: 'composeEmail' },
+    { label: 'Contact', action: 'openContact' },
   ],
 } as const;
