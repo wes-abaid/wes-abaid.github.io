@@ -4,12 +4,16 @@ import { siDiscord, siGmail, siWhatsapp } from 'simple-icons';
 import { gmailComposeUrl, hasContactOptions, profile, whatsappChatUrl } from '../data/portfolio';
 import BrandIcon from './BrandIcon.astro';
 
+const { discordUrl } = profile;
+const discordUsername = discordUrl ? null : profile.discordUsername;
+
 const options = [
   { label: 'Gmail', href: gmailComposeUrl, icon: siGmail, color: 'var(--logo-gmail)' },
   { label: 'WhatsApp', href: whatsappChatUrl, icon: siWhatsapp, color: 'var(--logo-whatsapp)' },
   {
     label: 'Discord',
-    href: profile.discordUrl,
+    href: discordUrl || (discordUsername ? 'https://discord.com/channels/@me' : null),
+    username: discordUsername,
     icon: siDiscord,
     color: 'var(--logo-discord)',
     showWhenUnavailable: true,
@@ -28,7 +32,7 @@ const options = [
       </form>
     </div>
     <div class="flex flex-wrap justify-center gap-x-5 gap-y-4 sm:gap-x-8">
-      {options.map(({ label, href, icon, color }) => {
+      {options.map(({ label, href, icon, color, username }) => {
         const Control = href ? 'a' : 'button';
 
         return (
@@ -42,6 +46,8 @@ const options = [
               type={href ? undefined : 'button'}
               disabled={href ? undefined : true}
               aria-label={href ? `${label} (opens in a new tab)` : `${label} (unavailable)`}
+              aria-describedby={username ? 'discord-contact-help' : undefined}
+              data-discord-username={username ?? undefined}
             >
               <BrandIcon path={icon.path} size={24} />
             </Control>
@@ -50,6 +56,11 @@ const options = [
         );
       })}
     </div>
+    {discordUsername && (
+      <p id="discord-contact-help" class="mt-4 text-center text-sm" role="status">
+        <strong>{discordUsername}</strong>
+      </p>
+    )}
   </dialog>
 )}
 
@@ -58,4 +69,21 @@ const options = [
 
   const dialog = document.querySelector<HTMLDialogElement>('#contact-dialog');
   if (dialog) connectDialog(dialog);
+
+  const discordLink = dialog?.querySelector<HTMLAnchorElement>('[data-discord-username]');
+  const discordHelp = dialog?.querySelector('#discord-contact-help');
+  const username = discordLink?.dataset.discordUsername;
+
+  if (discordLink && discordHelp && username) {
+    discordLink.addEventListener('click', async () => {
+      if (!navigator.clipboard) return;
+
+      try {
+        await navigator.clipboard.writeText(username);
+        discordHelp.textContent = `Copied ${username}. Paste it under Add Friend in Discord.`;
+      } catch {
+        // The username stays visible for manual copying.
+      }
+    });
+  }
 </script>
