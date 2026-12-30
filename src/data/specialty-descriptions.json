@@ -1,0 +1,14 @@
+{
+  "specialty-web": {
+    "description": "Responsive interfaces, APIs, and backend services.",
+    "detailedDescription": "I have extensive experience developing backend systems for web applications, business management platforms, and multiplayer games. My technical expertise includes **Python**, **Django**, **FastAPI**, **Photon Fusion**, and **Nakama**. I specialize in backend architecture, API development, server-side logic, and real-time multiplayer systems. By combining deep engineering expertise with AI-assisted development, I can tackle complex architectural, integration, and performance challenges. This enables me to deliver robust, scalable, and production-ready solutions faster and at reduced development costs."
+  },
+  "specialty-game": {
+    "description": "Gameplay systems, tools, and playable prototypes.",
+    "detailedDescription": "With a decade of professional game development experience, I specialize in creating high-quality, performance-optimized 2D and 3D games across diverse genres, including RPG, FPS, strategy, educational, sports, horror, and third-person shooters. My expertise spans **PC**, **Steam**, **Android**, **iOS**, **WebGL**, **VR**, and **AR**, with proficiency in **Unity**, **Unreal Engine**, **Three.js**, **Phaser.js**, **PlayCanvas**, **libGDX**, and **Cocos2d**. I excel in gameplay programming, game architecture, AI systems, multiplayer integration, and technical leadership. By leveraging AI-powered development workflows and vast experience, I can now deliver high-quality games faster, with reduced development costs."
+  },
+  "specialty-ai": {
+    "description": "Model integration, evaluation, and AI-powered workflows.",
+    "detailedDescription": "I specialize in Applied AI Engineering, developing AI agents, LLM-powered applications, and intelligent automation systems. My technical stack includes **Python**, **Claude API**, **Agent SDKs**, **LangChain**, **LangGraph**, **Hugging Face**, and **OpenRouter** (for prototyping). My expertise covers agentic workflows, **MCP** tool integration and development, tool calling, vector databases, **RAG**, and prompt engineering, backed by extensive software engineering experience to deliver scalable, production-ready AI solutions."
+  }
+}

@@ -1,8 +1,10 @@
 import type { DomainId } from '../config/layout';
 import type { SpecialtyTechnologyId } from './technologies';
+import experienceData from './experience.json';
+import specialtyDescriptions from './specialty-descriptions.json';
 
 export interface Specialty {
-  id: string;
+  id: keyof typeof specialtyDescriptions;
   role: string;
   title: string;
   description: string;
@@ -11,36 +13,35 @@ export interface Specialty {
   detailedDescription?: string;
 }
 
+const specialtyCards = [
+  {
+    id: 'specialty-web',
+    role: 'Full Stack Web Developer',
+    title: 'Full Stack Web Development',
+    domain: 'backend',
+    technologies: ['typescript', 'javascript', 'react', 'astro', 'tailwind', 'python', 'fastapi', 'djangoApi'],
+  },
+  {
+    id: 'specialty-game',
+    role: 'Full Stack Game Developer',
+    title: 'Full Stack Game Development',
+    domain: 'game',
+    technologies: ['unity', 'csharp', 'python', 'fastapi', 'djangoApi', 'phaser', 'three', 'unreal', 'libgdx', 'claude', 'codex'],
+  },
+  {
+    id: 'specialty-ai',
+    role: 'AI Engineer',
+    title: 'AI Engineering and Integration',
+    domain: 'ai',
+    technologies: ['python', 'fastapi', 'claude', 'codex', 'qwen'],
+  },
+] satisfies Omit<Specialty, 'description' | 'detailedDescription'>[];
+
 export const profile = {
-  specialties: [
-    {
-      id: 'specialty-web',
-      role: 'Full Stack Web Developer',
-      title: 'Full Stack Web Development',
-      description: 'Responsive interfaces, APIs, and backend services.',
-      detailedDescription: 'I have extensive experience developing backend systems for web applications, business management platforms, and multiplayer games. My technical expertise includes **Python**, **Django**, **FastAPI**, **Photon Fusion**, and **Nakama**. I specialize in backend architecture, API development, server-side logic, and real-time multiplayer systems. By combining deep engineering expertise with AI-assisted development, I can tackle complex architectural, integration, and performance challenges. This enables me to deliver robust, scalable, and production-ready solutions faster and at reduced development costs.',
-      domain: 'backend',
-      technologies: ['typescript', 'javascript', 'react', 'astro', 'tailwind', 'python', 'fastapi', 'djangoApi'],
-    },
-    {
-      id: 'specialty-game',
-      role: 'Full Stack Game Developer',
-      title: 'Full Stack Game Development',
-      description: 'Gameplay systems, tools, and playable prototypes.',
-      detailedDescription: 'With a decade of professional game development experience, I specialize in creating high-quality, performance-optimized 2D and 3D games across diverse genres, including RPG, FPS, strategy, educational, sports, horror, and third-person shooters. My expertise spans **PC**, **Steam**, **Android**, **iOS**, **WebGL**, **VR**, and **AR**, with proficiency in **Unity**, **Unreal Engine**, **Three.js**, **Phaser.js**, **PlayCanvas**, **libGDX**, and **Cocos2d**. I excel in gameplay programming, game architecture, AI systems, multiplayer integration, and technical leadership. By leveraging AI-powered development workflows and vast experience, I can now deliver high-quality games faster, with significantly reduced development costs.',
-      domain: 'game',
-      technologies: ['unity', 'csharp', 'python', 'fastapi', 'djangoApi', 'phaser', 'three', 'unreal', 'libgdx', 'claude', 'codex'],
-    },
-    {
-      id: 'specialty-ai',
-      role: 'AI Engineer',
-      title: 'AI Engineering and Integration',
-      description: 'Model integration, evaluation, and AI-powered workflows.',
-      detailedDescription: 'I specialize in Applied AI Engineering, developing AI agents, LLM-powered applications, and intelligent automation systems. My technical stack includes **Python**, **Claude API**, **Agent SDKs**, **LangChain**, **LangGraph**, **Hugging Face**, and **OpenRouter** (for prototyping). My expertise covers agentic workflows, **MCP** tool integration and development, tool calling, vector databases, **RAG**, and prompt engineering, backed by extensive software engineering experience to deliver scalable, production-ready AI solutions.',
-      domain: 'ai',
-      technologies: ['python', 'fastapi', 'claude', 'codex', 'qwen'],
-    },
-  ] satisfies Specialty[],
+  specialties: specialtyCards.map((specialty): Specialty => ({
+    ...specialtyDescriptions[specialty.id],
+    ...specialty,
+  })),
   about: 'With 10 years of experience in software industry, I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.',
   bio: null as string | null,
   avatar: '/wes-abaid-portrait.webp',
@@ -103,33 +104,7 @@ export interface Experience {
   description?: string;
 }
 
-export const experience: Experience[] = [
-  {
-    role: 'Lead Software Engineer – Agentic AI, Games & Backend',
-    organization: 'Tintash',
-    period: '08/2022 - Present',
-  },
-  {
-    role: 'Senior Software Engineer - Games',
-    organization: 'FRAG Games',
-    period: '01/2022 - 07/2022',
-  },
-  {
-    role: 'Senior Software Developer - Games & Apps',
-    organization: 'Aurelian Origins',
-    period: '07/2019 - 12/2021',
-  },
-  {
-    role: 'Unity Game Programmer',
-    organization: 'Fun1st Inc.',
-    period: '01/2019 - 06/2019',
-  },
-  {
-    role: 'Unity Game Developer',
-    organization: 'Cipher Coders',
-    period: '10/2017 - 09/2018',
-  },
-];
+export const experience: Experience[] = experienceData;
 
 export const playground = {
   title: 'Tile painter',

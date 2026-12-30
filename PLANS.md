@@ -26,6 +26,7 @@
 - [x] Scale down the specialty portrait and icons when descriptions need more room, and highlight technologies and platforms.
 - [x] Add the Full Stack Web Development specialty description.
 - [x] Add the AI Engineering and Integration specialty description.
+- [x] Load Specialities card summaries and dialog descriptions from editable JSON.
 - [x] Update the About me description with the software industry summary.
 - [x] Increase the gap between the Overview name and profile links.
 - [x] Replace the Overview placeholder with the profile portrait.
@@ -52,6 +53,7 @@
 
 - [x] Replace the Professional Journey sample entries with real work history.
 - [x] Remove employment dates from the Professional Journey card.
+- [x] Load the Professional Journey work history from an editable JSON file.
 - [x] Add complete Featured projects previews and accessible detail dialogs with YouTube players.
 - [x] Replace the first Featured projects sample with Attack of the Earthlings and a Steam link.
 - [x] Add Gamerize English Learning App to Featured projects with a Google Play link.
