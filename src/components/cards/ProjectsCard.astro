@@ -1,10 +1,10 @@
 ---
 import { ArrowRight, ChevronRight, FolderOpen } from '@lucide/astro';
 import { visibleCards } from '../../config/layout';
-import { projects } from '../../data/portfolio';
+import { projects } from '../../data/projects';
 import ProjectDialog from '../ProjectDialog.astro';
 
-const visibleCardIds = new Set(visibleCards.map(({ id }) => id));
+const visibleCardIds = new Set<string>(visibleCards.map(({ id }) => id));
 const entries = projects.map((project) => {
   const { link, youtubeId } = project;
   const watchUrl = youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : null;
