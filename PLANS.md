@@ -21,6 +21,7 @@
 - [x] Add role tags and shorten the About me introduction.
 - [x] Link the vertical About me role buttons to Specialities and replace Interactive Demo with specialty cards that open related project previews.
 - [x] Use smaller About me role buttons and matching title case in Specialities.
+- [x] Open a dialog from each specialty card with the profile portrait, technology logos, and a placeholder description.
 - [x] Update the About me description with the software industry summary.
 - [x] Increase the gap between the Overview name and profile links.
 - [x] Replace the Overview placeholder with the profile portrait.

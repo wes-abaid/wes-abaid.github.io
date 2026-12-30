@@ -1,0 +1,19 @@
+---
+import type { Technology } from '../data/technologies';
+import BrandIcon from './BrandIcon.astro';
+
+interface Props {
+  technology: Technology;
+}
+
+const { technology } = Astro.props;
+---
+
+{'icon' in technology ? (
+  <span style={{ color: technology.color }}><BrandIcon path={technology.icon.path} size={22} /></span>
+) : (
+  <>
+    <img class:list={[technology.darkSrc && 'technology-icon-light']} src={technology.src} alt="" width="42" height="24" loading="lazy" decoding="async" />
+    {technology.darkSrc && <img class="technology-icon-dark" src={technology.darkSrc} alt="" width="42" height="24" loading="lazy" decoding="async" />}
+  </>
+)}

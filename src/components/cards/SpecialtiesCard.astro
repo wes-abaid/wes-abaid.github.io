@@ -1,28 +1,31 @@
 ---
-import { ArrowUpRight, Compass } from '@lucide/astro';
-import { visibleCards } from '../../config/layout';
-import { profile, projects } from '../../data/portfolio';
+import { ChevronRight, Compass } from '@lucide/astro';
+import { profile } from '../../data/portfolio';
 import DomainIcon from '../DomainIcon.astro';
-
-const showProjects = visibleCards.some(({ id }) => id === 'projects');
-const ProjectLink = showProjects ? 'a' : 'div';
+import SpecialtyDialog from '../SpecialtyDialog.astro';
 ---
 
 <h2 id="specialties-title" class="card-heading"><Compass size={20} aria-hidden="true" /> Specialities</h2>
 <ul class="specialty-list">
-  {profile.specialties.map(({ id, title, description, domain, projectId }) => {
-    const target = projects.some((project) => project.id === projectId) ? projectId : 'projects';
-    return (
-      <li>
-        <ProjectLink id={id} class="specialty-link" href={showProjects ? `#${target}` : undefined}>
-          <span class:list={['icon-tile', `domain-${domain}`]}><DomainIcon domain={domain} /></span>
-          <div>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </div>
-          {showProjects && <ArrowUpRight class="specialty-arrow" size={17} aria-hidden="true" />}
-        </ProjectLink>
-      </li>
-    );
-  })}
+  {profile.specialties.map(({ id, title, description, domain }) => (
+    <li>
+      <button
+        id={id}
+        type="button"
+        class="specialty-link"
+        aria-haspopup="dialog"
+        aria-controls={`${id}-dialog`}
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-description`}
+      >
+        <span class:list={['icon-tile', `domain-${domain}`]}><DomainIcon domain={domain} /></span>
+        <span>
+          <span id={`${id}-title`} class="specialty-title">{title}</span>
+          <span id={`${id}-description`} class="specialty-description">{description}</span>
+        </span>
+        <ChevronRight class="specialty-arrow" size={17} aria-hidden="true" />
+      </button>
+    </li>
+  ))}
 </ul>
+{profile.specialties.map((specialty) => <SpecialtyDialog specialty={specialty} />)}

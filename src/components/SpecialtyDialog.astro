@@ -1,0 +1,61 @@
+---
+import { X } from '@lucide/astro';
+import { site } from '../config/site';
+import { profile, type Specialty } from '../data/portfolio';
+import { specialtyTechnologies } from '../data/technologies';
+import TechnologyIcon from './TechnologyIcon.astro';
+
+interface Props {
+  specialty: Specialty;
+}
+
+const { specialty } = Astro.props;
+const titleId = `${specialty.id}-dialog-title`;
+const description = specialty.detailedDescription ?? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+---
+
+<dialog id={`${specialty.id}-dialog`} class="specialty-dialog" aria-labelledby={titleId} data-specialty-dialog>
+  <header class="specialty-dialog-header flex items-center justify-between gap-4">
+    <h2 id={titleId} class="specialty-dialog-title">{specialty.title}</h2>
+    <form method="dialog" class="shrink-0">
+      <button class="button button-secondary dialog-close" type="submit" aria-label="Close specialty details" autofocus>
+        <X size={18} aria-hidden="true" />
+      </button>
+    </form>
+  </header>
+
+  <div class="specialty-dialog-content">
+    <div class="specialty-orbit">
+      {profile.avatar ? (
+        <img class="specialty-avatar" src={profile.avatar} alt={site.name} width="72" height="72" loading="lazy" decoding="async" />
+      ) : (
+        <span class="specialty-avatar" aria-label={site.name}>{site.initials}</span>
+      )}
+      <ul class="specialty-technologies" aria-label="Technologies" role="list">
+        {specialty.technologies.map((technologyId, index) => {
+          const technology = specialtyTechnologies[technologyId];
+          const angle = (index / specialty.technologies.length - 0.25) * 2 * Math.PI;
+          return (
+            <li class="specialty-technology" title={technology.name} style={{ '--orbit-x': Math.cos(angle), '--orbit-y': Math.sin(angle) }}>
+              <TechnologyIcon technology={technology} />
+              <span class="sr-only">{technology.name}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="specialty-dialog-description">
+      {!specialty.detailedDescription && <p class="placeholder">Placeholder description</p>}
+      <p>{description}</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { connectDialog } from './dialog';
+
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-specialty-dialog]')) {
+    connectDialog(dialog, () => { dialog.scrollTop = 0; });
+  }
+</script>

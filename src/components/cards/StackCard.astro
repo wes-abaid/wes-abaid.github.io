@@ -1,7 +1,7 @@
 ---
 import { Layers } from '@lucide/astro';
 import { technologies } from '../../data/technologies';
-import BrandIcon from '../BrandIcon.astro';
+import TechnologyIcon from '../TechnologyIcon.astro';
 ---
 
 <h2 id="stack-title" class="card-heading"><Layers size={20} aria-hidden="true" /> Tech stack</h2>
@@ -10,14 +10,7 @@ import BrandIcon from '../BrandIcon.astro';
     {technologies.map((technology) => (
       <li>
         <span class="stack-icon">
-          {'icon' in technology ? (
-            <span style={{ color: technology.color }}><BrandIcon path={technology.icon.path} size={22} /></span>
-          ) : (
-            <>
-              <img class:list={[technology.darkSrc && 'stack-icon-light']} src={technology.src} alt="" width="42" height="24" loading="lazy" decoding="async" />
-              {technology.darkSrc && <img class="stack-icon-dark" src={technology.darkSrc} alt="" width="42" height="24" loading="lazy" decoding="async" />}
-            </>
-          )}
+          <TechnologyIcon technology={technology} />
         </span>
         <span>{technology.name}</span>
       </li>

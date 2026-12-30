@@ -1,12 +1,14 @@
 import type { CardId, DomainId } from '../config/layout';
+import type { SpecialtyTechnologyId } from './technologies';
 
-interface Specialty {
+export interface Specialty {
   id: string;
   role: string;
   title: string;
   description: string;
   domain: DomainId;
-  projectId?: string;
+  technologies: SpecialtyTechnologyId[];
+  detailedDescription?: string;
 }
 
 export const profile = {
@@ -17,6 +19,7 @@ export const profile = {
       title: 'Full Stack Web Development',
       description: 'Responsive interfaces, APIs, and backend services.',
       domain: 'backend',
+      technologies: ['typescript', 'javascript', 'react', 'astro', 'tailwind', 'python', 'fastapi', 'djangoApi'],
     },
     {
       id: 'specialty-game',
@@ -24,7 +27,7 @@ export const profile = {
       title: 'Full Stack Game Development',
       description: 'Gameplay systems, tools, and playable prototypes.',
       domain: 'game',
-      projectId: 'project-attack-of-the-earthlings',
+      technologies: ['unity', 'csharp', 'python', 'fastapi', 'djangoApi', 'phaser', 'three', 'unreal', 'libgdx', 'claude', 'codex'],
     },
     {
       id: 'specialty-ai',
@@ -32,6 +35,7 @@ export const profile = {
       title: 'AI Engineering and Integration',
       description: 'Model integration, evaluation, and AI-powered workflows.',
       domain: 'ai',
+      technologies: ['python', 'fastapi', 'claude', 'codex', 'qwen'],
     },
   ] satisfies Specialty[],
   about: 'With 10 years of experience in software industry, I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.',
