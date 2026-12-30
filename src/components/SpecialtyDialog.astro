@@ -12,6 +12,7 @@ interface Props {
 const { specialty } = Astro.props;
 const titleId = `${specialty.id}-dialog-title`;
 const description = specialty.detailedDescription ?? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const descriptionParts = description.split(/\*\*([^*]+)\*\*/);
 ---
 
 <dialog id={`${specialty.id}-dialog`} class="specialty-dialog" aria-labelledby={titleId} data-specialty-dialog>
@@ -25,29 +26,31 @@ const description = specialty.detailedDescription ?? 'Lorem ipsum dolor sit amet
   </header>
 
   <div class="specialty-dialog-content">
-    <div class="specialty-orbit">
-      {profile.avatar ? (
-        <img class="specialty-avatar" src={profile.avatar} alt={site.name} width="72" height="72" loading="lazy" decoding="async" />
-      ) : (
-        <span class="specialty-avatar" aria-label={site.name}>{site.initials}</span>
-      )}
-      <ul class="specialty-technologies" aria-label="Technologies" role="list">
-        {specialty.technologies.map((technologyId, index) => {
-          const technology = specialtyTechnologies[technologyId];
-          const angle = (index / specialty.technologies.length - 0.25) * 2 * Math.PI;
-          return (
-            <li class="specialty-technology" title={technology.name} style={{ '--orbit-x': Math.cos(angle), '--orbit-y': Math.sin(angle) }}>
-              <TechnologyIcon technology={technology} />
-              <span class="sr-only">{technology.name}</span>
-            </li>
-          );
-        })}
-      </ul>
+    <div class="specialty-orbit-frame">
+      <div class="specialty-orbit">
+        {profile.avatar ? (
+          <img class="specialty-avatar" src={profile.avatar} alt={site.name} width="72" height="72" loading="lazy" decoding="async" />
+        ) : (
+          <span class="specialty-avatar" aria-label={site.name}>{site.initials}</span>
+        )}
+        <ul class="specialty-technologies" aria-label="Technologies" role="list">
+          {specialty.technologies.map((technologyId, index) => {
+            const technology = specialtyTechnologies[technologyId];
+            const angle = (index / specialty.technologies.length - 0.25) * 2 * Math.PI;
+            return (
+              <li class="specialty-technology" title={technology.name} style={{ '--orbit-x': Math.cos(angle), '--orbit-y': Math.sin(angle) }}>
+                <TechnologyIcon technology={technology} />
+                <span class="sr-only">{technology.name}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </div>
 
     <div class="specialty-dialog-description">
       {!specialty.detailedDescription && <p class="placeholder">Placeholder description</p>}
-      <p>{description}</p>
+      <p>{descriptionParts.map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>
     </div>
   </div>
 </dialog>
@@ -56,6 +59,7 @@ const description = specialty.detailedDescription ?? 'Lorem ipsum dolor sit amet
   import { connectDialog } from './dialog';
 
   for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-specialty-dialog]')) {
-    connectDialog(dialog, () => { dialog.scrollTop = 0; });
+    const content = dialog.querySelector<HTMLElement>('.specialty-dialog-content');
+    connectDialog(dialog, () => { if (content) content.scrollTop = 0; });
   }
 </script>

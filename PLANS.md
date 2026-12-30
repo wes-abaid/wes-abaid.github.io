@@ -22,6 +22,10 @@
 - [x] Link the vertical About me role buttons to Specialities and replace Interactive Demo with specialty cards that open related project previews.
 - [x] Use smaller About me role buttons and matching title case in Specialities.
 - [x] Open a dialog from each specialty card with the profile portrait, technology logos, and a placeholder description.
+- [x] Add the Game Development specialty description.
+- [x] Scale down the specialty portrait and icons when descriptions need more room, and highlight technologies and platforms.
+- [x] Add the Full Stack Web Development specialty description.
+- [x] Add the AI Engineering and Integration specialty description.
 - [x] Update the About me description with the software industry summary.
 - [x] Increase the gap between the Overview name and profile links.
 - [x] Replace the Overview placeholder with the profile portrait.
