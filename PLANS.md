@@ -55,6 +55,8 @@
 - [x] Add Genopets to Featured projects with an App Store link.
 - [x] Add EvoCreo to Featured projects with a Google Play link.
 - [x] Remove the Backend case study and Applied AI demo sample projects.
+- [x] Open every Featured projects link in a new tab.
+- [x] Update the portfolio title shown in browser tabs.
 - [ ] Replace the placeholder artwork with real project images.
 - [ ] Review content and enable GitHub Pages with GitHub Actions after approval.
 - [ ] Deploy with approval and verify the published site.

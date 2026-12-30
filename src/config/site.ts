@@ -1,7 +1,7 @@
 export const site = {
   name: 'Wes Abaid',
   initials: 'WA',
-  label: 'Developer portfolio',
+  title: "Wes's Portfolio | AI Powered Software Developer",
   url: 'https://wes-abaid.github.io',
   description: 'The developer portfolio of Wes Abaid, covering game development, backend development, and AI engineering.',
   locale: 'en',

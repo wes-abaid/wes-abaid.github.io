@@ -24,7 +24,7 @@ npm run preview
 
 | Change | Location |
 | --- | --- |
-| Name, initials, site URL, navigation, and SEO | [`src/config/site.ts`](src/config/site.ts) |
+| Name, initials, browser tab title, site URL, navigation, and SEO | [`src/config/site.ts`](src/config/site.ts) |
 | Default theme and saved preference key | [`src/config/theme.ts`](src/config/theme.ts) |
 | Colors, typography, spacing, borders, shadows, motion, and grid breakpoints | [`src/styles/global.css`](src/styles/global.css) |
 | Card order, visibility, spans, grid positions, and minimum heights | [`src/config/layout.ts`](src/config/layout.ts) |
@@ -36,7 +36,7 @@ The grid uses one column below 640 px and 12 tracks at the tablet and desktop br
 
 Set `profile.specialties` to change the role links in About me and the cards in Specialities. Set a specialty's optional `projectId` to link to a specific Featured projects entry. By default, the link opens the Featured projects section. Set `profile.avatar` to change the circular image in Overview. The current portrait is stored in `public/wes-abaid-portrait.webp`. Set `profile.linkedin` to update the LinkedIn link in Overview. Contact in the navigation and Overview opens the same dialog. Set `profile.email` to update the recipient for its Gmail option. Set `profile.whatsappNumber` to an international number with its country code to update the WhatsApp chat link in the dialog. Set `profile.discordUrl` to open a Discord profile. With only `profile.discordUsername` configured, the dialog displays the username and the button opens Discord and copies the username when clipboard access is available. Configured contact links open in a new tab. To replace the resume, put the new PDF in `public/documents/` and update `profile.resume.url` to its `/documents/` path. Set `profile.resume.filename` to the name visitors should see when they download it. Set `site.showOverviewResume` to `true` in `src/config/site.ts` to show the Overview Resume button.
 
-Edit the `projects` array in `src/data/portfolio.ts` to update Featured projects. Each entry needs a unique `id`, a `title`, an `image` with alternative text, at least one tag, a short `description`, a `detailedDescription`, and a `link`. Separate paragraphs in `detailedDescription` with a blank line. Add optional `technologies`, `platforms`, or a `youtubeId` for a video that allows embedding. Store images in `public/projects/` and use a `/projects/` path. Set `image.placeholder` for temporary artwork and `placeholder` for a sample entry. Use `link.url` for a project website or `link.card` and `link.label` for a related portfolio section.
+Edit the `projects` array in `src/data/portfolio.ts` to update Featured projects. Each entry needs a unique `id`, a `title`, an `image` with alternative text, at least one tag, a short `description`, a `detailedDescription`, and a `link`. Separate paragraphs in `detailedDescription` with a blank line. Add optional `technologies`, `platforms`, or a `youtubeId` for a video that allows embedding. Store images in `public/projects/` and use a `/projects/` path. Set `image.placeholder` for temporary artwork and `placeholder` for a sample entry. Use `link.url` for a project website or `link.card` and `link.label` for a related portfolio section. Project links in previews and details dialogs open in a new tab.
 
 Edit the `experience` array in `src/data/portfolio.ts` to update Professional Journey. List the newest role first. The card displays each role, company, and any optional description.
 

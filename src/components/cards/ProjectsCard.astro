@@ -50,7 +50,13 @@ const entries = projects.map((project) => {
               <p>{project.description}</p>
               <ul class="tag-list" aria-label="Project tags">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
               {href && (
-                <a href={href} class="project-link" aria-label={`${linkLabel}: ${project.title}`}>
+                <a
+                  href={href}
+                  class="project-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${linkLabel}: ${project.title} (opens in a new tab)`}
+                >
                   {linkLabel}
                   <ArrowRight size={15} aria-hidden="true" />
                 </a>
