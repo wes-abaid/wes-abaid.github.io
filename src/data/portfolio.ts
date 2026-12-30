@@ -6,7 +6,7 @@ interface Specialty {
   title: string;
   description: string;
   domain: DomainId;
-  projectId: string;
+  projectId?: string;
 }
 
 export const profile = {
@@ -17,7 +17,6 @@ export const profile = {
       title: 'Full Stack Web Development',
       description: 'Responsive interfaces, APIs, and backend services.',
       domain: 'backend',
-      projectId: 'project-backend-case-study',
     },
     {
       id: 'specialty-game',
@@ -33,7 +32,6 @@ export const profile = {
       title: 'AI Engineering and Integration',
       description: 'Model integration, evaluation, and AI-powered workflows.',
       domain: 'ai',
-      projectId: 'project-applied-ai-demo',
     },
   ] satisfies Specialty[],
   about: 'With 10 years of experience in software industry, I specialize in combining traditional software engineering with AI-powered development to accelerate workflows, reduce development costs, and deliver high-quality solutions efficiently.',
@@ -97,9 +95,6 @@ export interface Project {
   platforms?: string[];
   placeholder?: boolean;
 }
-
-// Google Developers uses this video to demonstrate its embeddable YouTube player.
-const sampleProjectVideoId = 'M7lc1UVf-VE';
 
 export const projects: Project[] = [
   {
@@ -167,32 +162,46 @@ My responsibilities included gameplay programming, combat mechanics development,
     platforms: ['Android', 'iOS'],
   },
   {
-    id: 'project-backend-case-study',
-    title: 'Backend case study',
-    description: 'A sample API case study covering service design and performance.',
-    detailedDescription: 'This sample outlines how to design an API around a narrow set of operations. It covers defining request and response contracts, handling invalid input consistently, and using repeatable load tests to compare latency before and after a change.',
+    id: 'project-genopets',
+    title: 'Genopets: Move To Earn NFT based Game',
+    description: 'A Web3 move-to-earn game featuring procedurally generated digital pets, real-world activity-based progression, pet customization, and interactive mini-games.',
+    detailedDescription: `Genopets is a Web3 game that converts real-world physical activity into in-game energy, enabling players to nurture, customize, upgrade, and evolve their digital pets.
+
+My contributions included developing the WebGL-based Pet Studio for interactive 3D pet customization and visualization, implementing mini-game mechanics, and creating custom visual effects using Unity Shader Graph.
+
+I also contributed to build automation and CI/CD pipeline implementation to streamline development and deployment workflows.`,
     image: {
-      src: '/projects/backend-case-study.webp',
-      alt: 'Three server racks connected by blue network cables',
+      src: '/portfolio-art.webp',
+      alt: 'Abstract black and olive blocks with wireframe outlines',
+      placeholder: true,
     },
-    tags: ['Backend', 'API design', 'Performance'],
-    link: { card: 'stack', label: 'Explore the tech stack' },
-    youtubeId: sampleProjectVideoId,
-    placeholder: true,
+    tags: ['Android', 'iOS', 'WebGL'],
+    link: {
+      url: 'https://apps.apple.com/us/app/genopets-move-play-create/id1603131221',
+      label: 'View on the App Store',
+    },
+    technologies: ['Unity', 'C#', 'WebGL', 'Shader Graph'],
+    platforms: ['Android', 'iOS', 'WebGL'],
   },
   {
-    id: 'project-applied-ai-demo',
-    title: 'Applied AI demo',
-    description: 'A sample model-powered workflow with checks for output quality.',
-    detailedDescription: 'This sample describes a workflow that sends a structured task to a model and validates the result before returning it. It illustrates how representative evaluation cases and clear failure handling can catch malformed or incomplete outputs.',
+    id: 'project-evocreo',
+    title: 'EvoCreo – Pocket Monster Game',
+    description: 'An open-world monster-catching RPG featuring creature evolution, turn-based combat, character progression, and online multiplayer battles.',
+    detailedDescription: `EvoCreo is an open-world RPG featuring retro pixel-art environments, monster collection, creature evolution, customizable combat abilities, and multiplayer battles.
+
+My contributions included working with the existing libGDX game codebase, resolving gameplay bugs, improving gameplay stability, and extending online multiplayer functionality using the Nakama game server.`,
     image: {
-      src: '/projects/applied-ai-demo.webp',
-      alt: 'Layers of violet glass nodes connected in a neural network',
+      src: '/projects/game-prototype.webp',
+      alt: 'Stone dungeon platforms and stairs around a glowing green objective',
+      placeholder: true,
     },
-    tags: ['Applied AI', 'Model integration', 'Evaluation'],
-    link: { card: 'benefits', label: 'What I bring to your team' },
-    youtubeId: sampleProjectVideoId,
-    placeholder: true,
+    tags: ['Android', 'iOS'],
+    link: {
+      url: 'https://play.google.com/store/apps/details?id=ilmfinity.evocreo.main.android',
+      label: 'View on Google Play',
+    },
+    technologies: ['libGDX', 'Java', 'Nakama', 'Android Studio'],
+    platforms: ['Android', 'iOS', 'WebGL'],
   },
 ];
 

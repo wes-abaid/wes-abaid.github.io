@@ -49,7 +49,10 @@
 - [x] Add Gamerize English Learning App to Featured projects with a Google Play link.
 - [x] Add Freedom Strike to Featured projects with an App Store link.
 - [x] Shorten the Featured projects summaries for Attack of the Earthlings, Gamerize, and Freedom Strike.
-- [ ] Replace the remaining sample projects, videos, and placeholder artwork with real project content.
+- [x] Add Genopets to Featured projects with an App Store link.
+- [x] Add EvoCreo to Featured projects with a Google Play link.
+- [x] Remove the Backend case study and Applied AI demo sample projects.
+- [ ] Replace the placeholder artwork with real project images.
 - [ ] Review content and enable GitHub Pages with GitHub Actions after approval.
 - [ ] Deploy with approval and verify the published site.
 
